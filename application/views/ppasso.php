@@ -6,7 +6,7 @@
             <form method="post" action="<?php base_url();?>ppasso/gravarVar">
                 <div class="row justify-content-center">
                     <div class="col-md-10">
-                        <div class="texto5 mb-2 lead"><label><strong>Endereco no qual deseja receber os bitcoins</strong></label></div>
+                        <div class="texto5 mb-2 lead"><label><strong>Digite o endereço do destinatário</strong></label></div>
                         <input class="form-control mb-3" type="text" value=""  placeholder="Bitcoin addres" id="address" name="address" required="">
                     </div>
                 </div>
@@ -26,8 +26,8 @@
                 <div class="row justify-content-center">
                     <div class="col-md-6">
                         <div class="texto5 mb-2 lead"><strong>Valor em bitcoins</strong></div>
-                        <input class="form-control" type="number"  oninput="calcM()" onchange="calcM()" value=""  id="Mzn"
-                        name="valor" step="1e-8" min="0.0001" required>                                              
+                        <input class="form-control" type="text"  oninput="calcM()" onchange="calcM()" value=""  id="Mzn"
+                        name="valor" step="1e-8" min="0.0001" onkeypress="return false;" required>                                              
                     </div>                                       
                     <div class="col-md-4">
                         <hr>
@@ -45,7 +45,7 @@
     <div class="container mt-2">
         <div class="col-md-12">
             <div class="text-center mb-1">
-                <a>GoodMixer 2019</a>
+                <a>GoodMixer 2020</a>
             </div>
         </div>
     </div>

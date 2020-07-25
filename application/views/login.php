@@ -12,7 +12,7 @@
                     <!--<label for="inputPassword3" class="col-sm-2 col-form-label">Password</label>-->
                     <input type="password" class="form-control mb-3" id="password" name="password" placeholder="Palavra-Passe" required> 
 
-                    <button type="submit" class="btn btn-info btn-block mb-3">Sign in</button>
+                    <button type="submit" class="btn btn-info btn-block mb-3" id="btx">Sign in</button>
                     <div class="justify-content-center">Nao tens uma conta?<a class="pacifico text-info" href="singup"> Regista-te</a></div>
                 </div>
             </div>
@@ -34,5 +34,29 @@
         </div>
     </div>
 </footer>
+<script>
+    $('#btx').on('click', function(){
+
+
+        const Toast = Swal.mixin({
+          toast: true,
+          position: 'top-end',
+          showConfirmButton: false,
+          timer: 3000,
+          timerProgressBar: true,
+          onOpen: (toast) => {
+            toast.addEventListener('mouseenter', Swal.stopTimer)
+            toast.addEventListener('mouseleave', Swal.resumeTimer)
+        }
+    })
+
+        Toast.fire({
+          icon: 'success',
+          title: 'lendo...'
+      })
+
+    })
+
+</script>
 </body>
 </html>

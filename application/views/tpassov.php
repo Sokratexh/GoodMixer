@@ -12,28 +12,24 @@
                     </strong>
                 </div>
             -->
-          <?php
+            <?php
             $endereco = $_SESSION['formulario']['address'];
-            $valormzn = $_SESSION['formulario']['fees'];
-            $valorbtc = $_SESSION['formulario']['valor'];
+           // $valormzn = $_SESSION['formulario']['fees'];
+            //$valorbtc = $_SESSION['formulario']['valor'];
             $telefone = $_SESSION['ultimopasso']['telefone'];
-            $email = $_SESSION['loginpasso']['email'];
+            //$email = $_SESSION['loginpasso']['email'];
             ?>
             <div class="detalhes mt-4">
-                <p> <strong>Valor:</strong> <?php echo $valormzn; ?></p>
-                <p> <strong>Btc:</strong> <?php echo $valorbtc; ?></p>
-                <p> <strong>Taxa:</strong> <?php echo "1$+3%"; ?></p>
-                <p> <strong>Email:</strong> <?php echo $email; ?></p>
-                <p> <strong>Telefone:</strong> <?php echo $telefone; ?></p>
-                <p> <strong>Endereco:</strong> <?php echo $endereco; ?></p>
-            </div>
-            <div class="d-flex justify-content-center mt-5">
-                <div class="col-md-4">
-                    <button type="button" class="btn btn-primary btn-block   btn-group-sm btn-info"  onclick="location.href = '<?php base_url();?>tpassov/enviarVenda';">Efectuar pedido!</button>
-                </div>
+             <p> <strong>Telefone:</strong> <?php echo $telefone; ?></p>
+             <p> <strong>Endereco:</strong> <?php echo $endereco; ?></p>
+         </div>
+         <div class="d-flex justify-content-center mt-5">
+            <div class="col-md-4">
+                <button type="button" id="btx" class="btn btn-primary btn-block   btn-group-sm btn-info"  onclick="location.href = '<?php base_url();?>tpassov/enviarVenda';">Efectuar pedido!</button>
             </div>
         </div>
     </div>
+</div>
 
 
 </div>
@@ -51,5 +47,19 @@
     </div>
     <!-- Footer Links -->
 </footer>
+<script>
+    $('#btx').on('click', function(){
+
+      Swal.fire({
+          icon: 'success',
+          title: 'Good!',
+          text: 'Pedido Submetido Com Sucesso!',
+          
+      })
+
+  })
+
+</script>
 <body>
     </html>
+

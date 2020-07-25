@@ -44,18 +44,18 @@ class Login extends CI_Controller {
             $dados['logado'] = true;
             $this->session->set_userdata($dados);
             redirect('ppasso');
- $this->session->set_flashdata('msg',"Email enviado com sucesso!");
-     $this->session->set_flashdata('msg_class','alert_sucess');
+            $this->session->set_flashdata('msg',"Email enviado com sucesso!");
+            $this->session->set_flashdata('msg_class','alert_sucess');
 
             
         } else {
 
-     $this->session->set_flashdata('msg',"Email enviado com sucesso!");
-     $this->session->set_flashdata('msg_class','alert_sucess');
+           $this->session->set_flashdata('msg',"Email enviado com sucesso!");
+           $this->session->set_flashdata('msg_class','alert_sucess');
 
-            $_SESSION['msn'] = "<div class='alert alert-danger'> E-mail ou senha invalido!";
-            redirect('login');
-        }
-    }
+           $_SESSION['msn'] = "<div class='alert alert-danger'> E-mail ou senha invalido!";
+           redirect('login');
+       }
+   }
 
 }

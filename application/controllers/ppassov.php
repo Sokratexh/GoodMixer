@@ -57,9 +57,7 @@ class Ppassov extends CI_Controller {
 
         $_SESSION['formulario'] = $_POST;
         $data['address'] = $_SESSION['formulario']['address'];
-        $data['valormzn'] = $_SESSION['formulario']['fees'];
-        $data['valorbtc'] = $_SESSION['formulario']['valor'];
-
+     
         if ($this->db->insert('venda', $data)) {
             redirect('upasso');
         }

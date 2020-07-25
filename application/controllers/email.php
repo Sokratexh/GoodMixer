@@ -30,15 +30,15 @@ class Email extends CI_Controller {
         $subject = $this->input->post('subject');
         $message = $this->input->post('message');
 
-        $from = "finemix0@gmail.com";
+        $from = "";
 
         $config['protocol'] = 'smtp';
         $config['smtp_host'] = 'ssl://smtp.gmail.com';
         $config['smtp_port'] = '465';
         $config['smtp_timeout'] = '60';
 
-        $config['smtp_user'] = 'finemix0@gmail.com';
-        $config['smtp_pass'] = 'orlandoran42';
+        $config['smtp_user'] = '';
+        $config['smtp_pass'] = '';
 
         $config['charset'] = 'utf-8';
         $config['newline'] = "\r\n";

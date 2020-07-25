@@ -68,13 +68,13 @@ class Tpassov extends CI_Controller {
     }
 
     public function enviarVenda(){
-        $data['valormzn'] = $_SESSION['formulario']['fees'];
-        $data['valorbtc']= $_SESSION['formulario']['valor'];
-        $data['endereco']= $_SESSION['formulario']['address'];
-        $data['telefone'] = $_SESSION['ultimopasso']['telefone'];
-        $data['email'] = $_SESSION['loginpasso']['email'];
+       // $data['valormzn'] = $_SESSION['formulario']['fees'];
+        //$data['valorbtc']= $_SESSION['formulario']['valor'];
+       // $data['endereco']= $_SESSION['formulario']['address'];
+       // $data['telefone'] = $_SESSION['ultimopasso']['telefone'];
+       // $data['email'] = $_SESSION['loginpasso']['email'];
 
-        $this->db->insert('UltimoCadVenda', $data);
+       // $this->db->insert('UltimoCadVenda', $data);
         $this->enviarV();
 
 
@@ -102,8 +102,8 @@ class Tpassov extends CI_Controller {
      $config['smtp_port'] = '465';
      $config['smtp_timeout'] = '60';
 
-     $config['smtp_user'] = 'finemix0@gmail.com';
-     $config['smtp_pass'] = 'orlandoran42';
+     $config['smtp_user'] = '';
+     $config['smtp_pass'] = '';
 
      $config['charset'] = 'utf-8';
      $config['newline'] = "\r\n";
@@ -144,8 +144,8 @@ class Tpassov extends CI_Controller {
      $config['smtp_port'] = '465';
      $config['smtp_timeout'] = '60';
 
-     $config['smtp_user'] = 'finemix0@gmail.com';
-     $config['smtp_pass'] = 'orlandoran42';
+     $config['smtp_user'] = '';
+     $config['smtp_pass'] = '';
 
      $config['charset'] = 'utf-8';
      $config['newline'] = "\r\n";

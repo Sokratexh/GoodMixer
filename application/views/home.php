@@ -7,7 +7,7 @@
   <div class="row">
     <div class="col-lg-6  d-none d-sm-block">
       <div class="josefin"> 
-        <h2>Compre CriptoMoedas</h2>
+        <h2>Descubra o Mundo das CriptoMoedas</h2>
       </div>
       <p class="lead d-none d-sm-block">Simple, Safe and Secure. Align terms and descriptions horizontally by using our grid system’s predefined classes (or semantic mixins). 
       For longer terms, you can optionally add a .text-truncate class to truncate the text with an ellipsis.</p>
@@ -29,7 +29,7 @@
               </div>                                       
               <div class="col-md-5">
                 <hr>
-                <button type="submit" class="btn btn-info btn-block" onclick="location.href = 'ppasso';">Continuar</button>
+                <button type="submit" class="btn btn-info btn-block mt-1" onclick="location.href = 'ppasso';">Continuar</button>
                 <hr>
               </div> 
             </div>
@@ -85,11 +85,11 @@
       </div>
       <div class="col-md-3 mt-2">
         <img src="<?php base_url(); ?>img/icons/eth.svg"  width="35px" height="35px" class="rounded" alt="Ethereum">
-        <a class="lead"> Ethereum: <?php echo $priceltc?>$</a>
+        <a class="lead"> Ethereum: <?php echo $pricethc?>$</a>
       </div>
       <div class="col-md-3 mt-2">
         <img src="<?php base_url(); ?>img/icons/ltc.svg"  width="35px" height="35px" class="rounded" alt="Litecoin">
-        <a class="lead"> Litecoin: <?php echo $pricethc?>$</a>
+        <a class="lead"> Litecoin: <?php echo $priceltc?>$</a>
       </div>
       <div class="col-md-3 mt-2">
         <img src="<?php base_url(); ?>img/icons/btc.svg"  width="35px" height="35px" class="rounded" alt="Bitcoin Cash">
@@ -125,81 +125,82 @@
             <h1 class="display-5 text-center "> GoodMixer.</h1>
             <p class="lead">É uma troca instantânea de criptomoedas sem custódia. Agimos como um intermediário entre as trocas de criptografia e os usuários. De momento Estamos em fase de teste. Actualizações serão feitas de forma contínua!
             </p>
-            </p>
-           </div>
+          </p>
         </div>
       </div>
+    </div>
 
 
+  </div>
+  <hr>
+  <footer class=" container text-grey">
+    <div class="espaco mt-5 mx-auto">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="d-flex justify-content-between">
 
-      <footer class="text-grey"  style="background-color: #fcfcfc">
-        <div class="  espaco mt-5 mx-auto">
-          <div class="row">
-            <div class="col-md-12">
-              <div class="d-flex justify-content-between">
+            <div class="p-2">             
 
-                <div class="p-2">             
+              <h6 class=" font-weight-bold josefin">GoodMixer</h6>
+              <hr class=" mb-4 mt-0 ">
+              <p class="grey">O mercado é volátil. Invista 
+                com<br> precauções.</p>
+              </div>
+              <div class="p-2">
 
-                  <h6 class=" font-weight-bold josefin">GoodMixer</h6>
-                  <hr class=" mb-4 mt-0 ">
-                  <p class="grey">O mercado é volátil. Invista 
-                    com<br> precauções.</p>
+                <h6 class="text-uppercase font-weight-bold">Sobre</h6>
+                <hr class="teal accent-3 mb-4 mt-0 d-inline-block mx-auto" style="width: 60px;">
+                <p>
+                  <a class="grey" href="#!">Sobre GoodMixer</a>
+                  <br>
+                  <a class="grey" href="#!">Carteiras</a>
+                  <br>
+                  <a class="grey" href="#!">Reporte Erros</a>
+                  <br>
+                  <a class="" href="#!"></a>
+                  <br>
+                </div>
+                <div class="p-2">
+                  <h6 class="text-uppercase font-weight-bold ">Social</h6>
+                  <hr class="teal accent-3 mb-4 mt-0 d-inline-block mx-auto" style="width: 60px;">
+                  <p>
+                    <a class="grey" href="#!">Facebook</a>
+                    <br>
+                    <a class="grey" href="#!">Instagram</a>
+                    <br>
+                    <a class="grey" href="#!">Telegram</a>
+                    <br>
+                    <a class="grey" href="#!">Reddit</a>
+                    <br>
                   </div>
-                  <div class="p-2">
-
-                    <h6 class="text-uppercase font-weight-bold">Sobre</h6>
+                  <div class="p-2 d-none d-sm-block">
+                    <h6 class="text-uppercase font-weight-bold ">Contacto</h6>
                     <hr class="teal accent-3 mb-4 mt-0 d-inline-block mx-auto" style="width: 60px;">
                     <p>
-                      <a class="grey" href="#!">Sobre GoodMixer</a>
-                      <br>
-                      <a class="grey" href="#!">Carteiras</a>
-                      <br>
-                      <a class="grey" href="#!">Reporte Erros</a>
-                      <br>
-                      <a class="" href="#!"></a>
-                      <br>
-                    </div>
-                    <div class="p-2">
-                      <h6 class="text-uppercase font-weight-bold ">Social</h6>
-                      <hr class="teal accent-3 mb-4 mt-0 d-inline-block mx-auto" style="width: 60px;">
+                      <a class="grey"></i>info@example.com</a></p>
                       <p>
-                        <a class="grey" href="#!">Facebook</a>
-                        <br>
-                        <a class="grey" href="#!">Instagram</a>
-                        <br>
-                        <a class="grey" href="#!">Telegram</a>
-                        <br>
-                        <a class="grey" href="#!">Reddit</a>
-                        <br>
-                      </div>
-                      <div class="p-2 d-none d-sm-block">
-                        <h6 class="text-uppercase font-weight-bold ">Contacto</h6>
-                        <hr class="teal accent-3 mb-4 mt-0 d-inline-block mx-auto" style="width: 60px;">
-                        <p>
-                          <a class="grey"></i>info@example.com</a></p>
-                          <p>
-                            <a class="grey"></i>Maputo, Mocambique</a></p>
-                          </div>
-                        </div>
+                        <a class="grey"></i>Maputo, Mocambique</a></p>
                       </div>
                     </div>
                   </div>
-                </footer>
+                </div>
+              </div>
+            </footer>
 
 
-                <script>
+            <script>
 
-                  function calcB() {
-                    btc = document.getElementById("Bitcoin").value;
+              function calcB() {
+                btc = document.getElementById("Bitcoin").value;
                             //mzn = document.getElementById("Mzn").value;
                             mzn="<?php echo $pricebtc ?>";
-                            document.getElementById("Mzn").value= y=(btc*mzn*69).toFixed(8);
+                            document.getElementById("Mzn").value= y=(btc*mzn*70).toFixed(2);
                           }
                           function calcM() {
                            // btc = document.getElementById("Bitcoin").value;
                            mzn = document.getElementById("Mzn").value;
                            btc="<?php echo $pricebtc ?>";
-                           document.getElementById("Bitcoin").value = x=((mzn/69)/btc).toFixed(8);
+                           document.getElementById("Bitcoin").value = x=((mzn/70)/btc).toFixed(8);
                          }
                        </script>
                      </body>
