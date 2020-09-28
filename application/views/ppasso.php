@@ -62,6 +62,8 @@
     }
 </script>
 <?php 
+error_reporting(0);
+ini_set('display_errors', 0);
 $urlbtc = "https://www.bitstamp.net/api/ticker/";
 $fgcbtc = file_get_contents($urlbtc);
 $jsonbtc = json_decode($fgcbtc, true);
@@ -75,10 +77,10 @@ $pricebtc = $jsonbtc["last"];
         document.getElementById("Mzn").value= y=((btc/69)/mzn).toFixed(8);
     }
     function calcM() {
-     mzn = document.getElementById("Mzn").value;
-     btc="<?php echo $pricebtc ?>";
-     document.getElementById("Bitcoin").value =x=(0).toFixed(8);
- }
+       mzn = document.getElementById("Mzn").value;
+       btc="<?php echo $pricebtc ?>";
+       document.getElementById("Bitcoin").value =x=(0).toFixed(8);
+   }
 </script>
 </body>
 </html>

@@ -11,7 +11,7 @@
     <div class="row justify-content-center">
       <div class="col-md-6">
         <hr>
-        <button type="submit" class="btn btn-info btn-block">Efectuar pedido!</button>
+        <button type="submit" id="btx" class="btn btn-info btn-block">Efectuar pedido!</button>
       </div>
     </div>
   </form>
@@ -28,5 +28,18 @@
   </div>
   <!-- Footer Links -->
 </footer>
+<script>
+    $('#btx').on('click', function(){
+
+      Swal.fire({
+          icon: 'success',
+          title: 'Good!',
+          text: 'Pedido Submetido Com Sucesso!',
+          
+      })
+
+  })
+
+</script>
 </body>
 </html>

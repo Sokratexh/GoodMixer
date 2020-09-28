@@ -13,23 +13,23 @@
                 </ul>
             </div>
         </div>
-        <div class="espacoDireitaLogout d-none d-sm-block">
+        <div class="espacoDLogout">
             <form class="form-inline my-2 my-lg-0">
                 <ul class="navbar-nav mr-auto">
-                    <li class="nav-item active">
+                    <li class="nav-item active d-none d-lg-block">
                         <a class="nav-link" href="ppasso">Comprar<span class="sr-only">(current)</span></a>
                     </li>
-                    <li class="nav-item active">
+                    <li class="nav-item active d-none d-lg-block">
                         <a class="nav-link" href="ppassov">Vender</a>
                     </li>
-                    <li class="nav-item active">
-                        <a class="nav-link" href="comoF">Transacoes<span class="sr-only">(current)</span></a>
+                    <li class="nav-item active d-none d-lg-block">
+                        <a class="nav-link" href="comoF">Transações<span class="sr-only">(current)</span></a>
                     </li>
-                    <li class="nav-item active">
+                    <li class="nav-item active d-none d-lg-block">
                         <a class="nav-link" href="perfil">Perfil<span class="sr-only">(current)</span></a>
                     </li>
-                    <li class="nav-item active">
-                        <a class="nav-link" href="<?php base_url();?>ppasso/logout">Logout<span class="sr-only">(current)</span></a>
+                    <li class="nav-item active d-none d-lg-block">
+                        <a class="nav-link" href="<?php base_url();?>ppasso/logout">Sair<span class="sr-only">(current)</span></a>
                     </li>
                 </ul>
                

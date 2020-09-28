@@ -13,7 +13,7 @@
                 </ul>
             </div>
         </div>
-        <div class="espacoDireita d-none d-sm-block">
+        <div class="espacoDLogin d-none d-lg-block">
             <form class="form-inline my-2 my-lg-0">
                 <ul class="navbar-nav mr-auto">
                     <li class="nav-item active">

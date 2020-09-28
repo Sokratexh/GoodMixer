@@ -32,16 +32,22 @@
     background-color: black;
 
 }
+
 .espacoEsquerda{
     margin-left: 10%;
 }
 
+
 .espacoDireita{
+    margin-left: 38%;
+}
+
+.espacoDLogin{
     margin-left: 48%;
 }
 
-.espacoDireitaLogout{
-    margin-left: 38%;
+.espacoDLogout{
+    margin-left: 45%;
 }
 
 .noto{

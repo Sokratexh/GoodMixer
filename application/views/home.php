@@ -1,16 +1,18 @@
 <div class="espaco"></div>
 <div class="container">
-  <div class="josefin">
+  <div class="josefin  d-none d-lg-block">
     <h1>GoodMixer</h1>
   </div>
   <div class="espaco"></div>
   <div class="row">
-    <div class="col-lg-6  d-none d-sm-block">
+    <div class="col-lg-6  d-none d-lg-block">
       <div class="josefin"> 
         <h2>Descubra o Mundo das CriptoMoedas</h2>
       </div>
-      <p class="lead d-none d-sm-block">Simple, Safe and Secure. Align terms and descriptions horizontally by using our grid system’s predefined classes (or semantic mixins). 
-      For longer terms, you can optionally add a .text-truncate class to truncate the text with an ellipsis.</p>
+      <p class="lead d-none d-lg-block">GoodMixer, simples e segura. Uma plataforma onde as pessoas 
+podem comprar e vender Bitcoin por Metical, com uma taxa de câmbio em tempo real ao 
+do valor actual de um Bitcoin, comparado a um metical.
+</p>
     </div>
     <div class="espaco" ></div>
     <div class="col-lg-6">
@@ -53,25 +55,33 @@
       </div>
     -->
 
-    <?php 
+    <?php
+    error_reporting(0);
+    ini_set('display_errors', 0);
     $urlbtc = "https://www.bitstamp.net/api/ticker/";
     $fgcbtc = file_get_contents($urlbtc);
     $jsonbtc = json_decode($fgcbtc, true);
     $pricebtc = $jsonbtc["last"];
     ?>
     <?php 
+    error_reporting(0);
+    ini_set('display_errors', 0); 
     $urlltc = "https://www.bitstamp.net/api/v2/ticker/ltcusd/";
     $fgcltc = file_get_contents($urlltc);
     $jsonltc = json_decode($fgcltc, true);
     $priceltc = $jsonltc["last"]; 
     ?>
     <?php
+    error_reporting(0);
+    ini_set('display_errors', 0);
     $urlthc = "https://www.bitstamp.net/api/v2/ticker/ethusd/";
     $fgcthc = file_get_contents($urlthc);
     $jsonthc = json_decode($fgcthc, true);
     $pricethc = $jsonthc["last"];
     ?>
     <?php
+    error_reporting(0);
+    ini_set('display_errors', 0);
     $urlbch = "https://www.bitstamp.net/api/v2/ticker/bchusd/";
     $fgcbch = file_get_contents($urlbch);
     $jsonbch = json_decode($fgcbch, true);
@@ -79,19 +89,19 @@
     ?>
 
     <div class="row">
-      <div class="col-md-3 mt-2">
+      <div class="col-md-3 mt-2  d-none d-lg-block">
         <img src="<?php base_url(); ?>img/icons/btc.svg" width="35px" height="35px" class="rounded" alt="Bitcoin">
         <a class="lead"> Bitcoin:  <?php echo $pricebtc?>$ </a>
       </div>
-      <div class="col-md-3 mt-2">
+      <div class="col-md-3 mt-2  d-none d-lg-block">
         <img src="<?php base_url(); ?>img/icons/eth.svg"  width="35px" height="35px" class="rounded" alt="Ethereum">
         <a class="lead"> Ethereum: <?php echo $pricethc?>$</a>
       </div>
-      <div class="col-md-3 mt-2">
+      <div class="col-md-3 mt-2  d-none d-lg-block">
         <img src="<?php base_url(); ?>img/icons/ltc.svg"  width="35px" height="35px" class="rounded" alt="Litecoin">
         <a class="lead"> Litecoin: <?php echo $priceltc?>$</a>
       </div>
-      <div class="col-md-3 mt-2">
+      <div class="col-md-3 mt-2  d-none d-lg-block">
         <img src="<?php base_url(); ?>img/icons/btc.svg"  width="35px" height="35px" class="rounded" alt="Bitcoin Cash">
         <a class="lead"> Bitcoin Cash: <?php echo $pricebch?>$</a>
       </div>
@@ -99,11 +109,11 @@
 
     <div class="row">
       <div>
-        <div class="col-md-4 mt-5">
+        <div class="col-md-4 mt-5  d-none d-lg-block">
           <img src="<?php base_url(); ?>img/s-o-c-i-a-l-c-u-t-OjnmCKmzr3A-unsplash.jpg"  width="500px" height="700px" class="rounded" alt="SocialCut">
         </div>
       </div>
-      <div class=" mt-5 col-md-6">
+      <div class=" mt-5 col-md-6  d-none d-lg-block">
         <div class="card-body">
           <h3 class="card-title">Bitcoin para principiantes</h3>
           <p class="lead">Bitcoin, uma rede descentralizada, permite aos utilizadores 
@@ -111,7 +121,7 @@
             Ao contrário das moedas e ativos tradicionais, o bitcoin é facilmente transportável, divisível e irreversível.
             <br>O Bitcoin aumenta a eficiência do sistema e permite a prestação de serviços financeiros a um custo drasticamente menor, dando aos utilizadores mais poder e liberdade.</p>
             <footer class="blockquote-footer">Blockchain.info</footer>
-            <div class="mt-3">
+            <div class="mt-3  d-none d-lg-block">
               <img src="<?php base_url(); ?>img/steve-johnson-uKDKLM4Vhh0-unsplash.jpg"  width="500px" height="285px" class="rounded" alt="SocialCut">
             </div>
           </div>
@@ -122,7 +132,7 @@
       <div class="mt-5">
         <div class="jumbotron jumbotron-fluid text-black" style="background-color: #FFFFFF">
           <div class="container">
-            <h1 class="display-5 text-center "> GoodMixer.</h1>
+            <h1 class="display-5 text-center "> GoodMixer</h1>
             <p class="lead">É uma troca instantânea de criptomoedas sem custódia. Agimos como um intermediário entre as trocas de criptografia e os usuários. De momento Estamos em fase de teste. Actualizações serão feitas de forma contínua!
             </p>
           </p>
@@ -173,7 +183,7 @@
                     <a class="grey" href="#!">Reddit</a>
                     <br>
                   </div>
-                  <div class="p-2 d-none d-sm-block">
+                  <div class="p-2 d-none d-lg-block">
                     <h6 class="text-uppercase font-weight-bold ">Contacto</h6>
                     <hr class="teal accent-3 mb-4 mt-0 d-inline-block mx-auto" style="width: 60px;">
                     <p>

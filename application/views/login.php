@@ -13,12 +13,12 @@
                     <input type="password" class="form-control mb-3" id="password" name="password" placeholder="Palavra-Passe" required> 
 
                     <button type="submit" class="btn btn-info btn-block mb-3" id="btx">Sign in</button>
-                    <div class="justify-content-center">Nao tens uma conta?<a class="pacifico text-info" href="singup"> Regista-te</a></div>
+                    <div class="justify-content-center">Não tens uma conta?<a class="pacifico text-info" href="singup"> Regista-te</a></div>
                 </div>
             </div>
-            <div class="d-flex justify-content-center">
+            <!--<div class="d-flex justify-content-center">
                 <div class="col-6 shadow-sm p-3 mb-5 bg-white rounded mt-5">Small shadow</div>
-            </div>
+            </div>-->
         </form>
         
     </div>
