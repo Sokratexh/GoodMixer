@@ -6,8 +6,7 @@
                 <label for="inputEmail4"><strong>Conta Mpesa</strong></label>
                 <input type="number" class="form-control" id="telefone" name="telefone" placeholder="Telefone (Vodacom)">
             </div>
-        </div>
-                      
+        </div>  
         <div class="row justify-content-center">
             <div class="col-md-6">
                 <hr>

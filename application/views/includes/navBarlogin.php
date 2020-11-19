@@ -20,10 +20,10 @@
                         <a class="nav-link" href="comoF"><span class="sr-only">(current)</span></a>
                     </li>
                     <li class="nav-item active">
-                        <a class="nav-link" href="ppasso">Comprar<span class="sr-only">(current)</span></a>
+                        <a class="nav-link" href="ppasso">Comprar (Mzn-Btc)<span class="sr-only">(current)</span></a>
                     </li>
                     <li class="nav-item active">
-                        <a class="nav-link" href="ppassov">Vender</a>
+                        <a class="nav-link" href="ppassov">Vender(Btc-Mzn)</a>
                     </li>
                     <li class="nav-item active">
                     <a class="nav-link" href="singup">Registar-se<span class="sr-only">(current)</span></a>

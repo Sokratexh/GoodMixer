@@ -17,7 +17,7 @@
         <div class="tamanho d-none d-lg-block">
             <form class="form-inline my-2 my-lg-0">
                 <ul class="navbar-nav mr-auto">
-                    <li class="nav-item active">
+                    <li class="nav-item active"> 
                         <a class="nav-link" href=""><span class="sr-only">(current)</span></a>
                     </li>
                     <li class="nav-item active">

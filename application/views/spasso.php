@@ -4,7 +4,7 @@
     <div class="form-row justify-content-center">
       <div class="form-group col-md-6">
         <label for="inputEmail4"><strong>Conta Mpesa</strong></label>
-        <input type="number" class="form-control" id="telefone" name="telefone" placeholder="Telefone (Vodacom)">
+        <input type="number" class="form-control" id="telefone" name="telefone" placeholder="Ex: 258840000001" required="">
       </div>
     </div>
 
@@ -28,18 +28,6 @@
   </div>
   <!-- Footer Links -->
 </footer>
-<script>
-    $('#btx').on('click', function(){
-
-      Swal.fire({
-          icon: 'success',
-          title: 'Good!',
-          text: 'Pedido Submetido Com Sucesso!',
-          
-      })
-
-  })
-
 </script>
 </body>
 </html>

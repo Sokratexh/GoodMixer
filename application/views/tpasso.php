@@ -25,12 +25,12 @@
                 <p> <strong>Btc:</strong> <?php echo $valorbtc; ?></p>
                 <p> <strong>Taxa:</strong> <?php echo "1$+3%"; ?></p>
                 <p> <strong>Email:</strong> <?php echo $email; ?></p>
-                <p> <strong>Endereco:</strong> <?php echo $endereco; ?></p>
+                <p> <strong>Endereço:</strong> <?php echo $endereco; ?></p>
             </div>
 
             <div class="d-flex justify-content-center mt-5">
                 <div class="col-md-4">
-                    <button type="button" class="btn btn-primary btn-block   btn-group-sm btn-info"  onclick="location.href = 'spasso';">Proximo passo!</button>
+                    <button type="button" class="btn btn-primary btn-block   btn-group-sm btn-info"  onclick="location.href = 'spasso';">Próximo passo!</button>
                 </div>
             </div>
         </div>
@@ -46,7 +46,7 @@
     <div class="container mt-2">
         <div class="col-md-12">
             <div class="text-center mb-1">
-                <a>GoodMixer 2019</a>
+                <a>GoodMixer 2020</a>
             </div>
         </div>
     </div>

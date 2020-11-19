@@ -6,13 +6,11 @@
   <div class="espaco"></div>
   <div class="row">
     <div class="col-lg-6  d-none d-lg-block">
-      <div class="josefin"> 
-        <h2>Descubra o Mundo das CriptoMoedas</h2>
+      <div class="josefin mt-2 "> 
+        <h2>Descubra o Mundo das <p class="mt-2"> CriptoMoedas</h2>
       </div>
-      <p class="lead d-none d-lg-block">GoodMixer, simples e segura. Uma plataforma onde as pessoas 
-podem comprar e vender Bitcoin por Metical, com uma taxa de câmbio em tempo real ao 
-do valor actual de um Bitcoin, comparado a um metical.
-</p>
+      <p class="lead d-none d-lg-block mt-3" >Faça parte desta crescente comunidade cripto, proporcionando inclusão financeira de forma simples e segura.
+	</p>
     </div>
     <div class="espaco" ></div>
     <div class="col-lg-6">
@@ -130,10 +128,10 @@ do valor actual de um Bitcoin, comparado a um metical.
       </div>
 
       <div class="mt-5">
-        <div class="jumbotron jumbotron-fluid text-black" style="background-color: #FFFFFF">
+        <div class="jumbotron jumbotron-fluid text-black" style="background-color: #FFF">
           <div class="container">
             <h1 class="display-5 text-center "> GoodMixer</h1>
-            <p class="lead">É uma troca instantânea de criptomoedas sem custódia. Agimos como um intermediário entre as trocas de criptografia e os usuários. De momento Estamos em fase de teste. Actualizações serão feitas de forma contínua!
+            <p class="lead mt-3">É uma troca instantânea de criptomoedas sem custódia. Agimos como um intermediário entre as trocas de criptografia e os usuários. De momento Estamos em fase de teste. Actualizações serão feitas de forma contínua!
             </p>
           </p>
         </div>
@@ -187,7 +185,7 @@ do valor actual de um Bitcoin, comparado a um metical.
                     <h6 class="text-uppercase font-weight-bold ">Contacto</h6>
                     <hr class="teal accent-3 mb-4 mt-0 d-inline-block mx-auto" style="width: 60px;">
                     <p>
-                      <a class="grey"></i>info@example.com</a></p>
+                      <a class="grey"></i>Good@mixer.com</a></p>
                       <p>
                         <a class="grey"></i>Maputo, Mocambique</a></p>
                       </div>
@@ -204,13 +202,13 @@ do valor actual de um Bitcoin, comparado a um metical.
                 btc = document.getElementById("Bitcoin").value;
                             //mzn = document.getElementById("Mzn").value;
                             mzn="<?php echo $pricebtc ?>";
-                            document.getElementById("Mzn").value= y=(btc*mzn*70).toFixed(2);
+                            document.getElementById("Mzn").value= y=(btc*mzn*72).toFixed(2);
                           }
                           function calcM() {
                            // btc = document.getElementById("Bitcoin").value;
                            mzn = document.getElementById("Mzn").value;
                            btc="<?php echo $pricebtc ?>";
-                           document.getElementById("Bitcoin").value = x=((mzn/70)/btc).toFixed(8);
+                           document.getElementById("Bitcoin").value = x=((mzn/72)/btc).toFixed(8);
                          }
                        </script>
                      </body>

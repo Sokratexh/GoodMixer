@@ -13,7 +13,7 @@
                     <input type="text" class="form-control mb-2" id="email" name="message" placeholder="Mensagem" required>
 
                     <button type="submit" class="btn btn-info btn-block mb-3">Sign in</button>
-                    <div class="justify-content-center">Nao tens uma conta?<a class="pacifico text-info"> Regista-te</a></div>
+                    <div class="justify-content-center">Não tens uma conta?<a class="pacifico text-info"> Regista-te</a></div>
                 </div>
             </div>
             <div class="d-flex justify-content-center">

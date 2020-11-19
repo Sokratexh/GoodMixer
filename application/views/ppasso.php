@@ -27,7 +27,7 @@
                     <div class="col-md-6">
                         <div class="texto5 mb-2 lead"><strong>Valor em bitcoins</strong></div>
                         <input class="form-control" type="text"  oninput="calcM()" onchange="calcM()" value=""  id="Mzn"
-                        name="valor" step="1e-8" min="0.0001" onkeypress="return false;" required>                                              
+                        name="valor" step="1e-8" min="0.0001" onkeydown="return false;" required>                                              
                     </div>                                       
                     <div class="col-md-4">
                         <hr>
@@ -74,7 +74,7 @@ $pricebtc = $jsonbtc["last"];
     function calcB() {
         btc = document.getElementById("Bitcoin").value;
         mzn="<?php echo $pricebtc ?>";
-        document.getElementById("Mzn").value= y=((btc/69)/mzn).toFixed(8);
+        document.getElementById("Mzn").value= y=((btc/73)/mzn).toFixed(8);
     }
     function calcM() {
        mzn = document.getElementById("Mzn").value;

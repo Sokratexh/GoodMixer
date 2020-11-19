@@ -29,7 +29,7 @@
     <div class="container mt-2">
         <div class="col-md-12">
             <div class="text-center mb-1">
-                <a>GoodMixer 2019</a>
+                <a>GoodMixer 2020</a>
             </div>
         </div>
     </div>
