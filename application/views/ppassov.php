@@ -5,9 +5,16 @@
             <div class="lead"><strong>Vender</strong><hr></div>
             <form method="post" action="<?php base_url();?>ppassov/gravarVar">
                 <div class="row justify-content-center">
-                    <div class="col-md-6">
+                    <div class="col-md-5">
                         <div class="texto5 mt-5 mb-1 lead"><label><strong>Envie fundos para o endereço abaixo</strong></label></div>
-                        <input class="form-control mb-3" type="text" value="<?php echo 'Eqkqjkjdqkwjnfqkwfnqkwjfnlqwkfnlqwkfnlqkwfnlqwkfn' ?>"  placeholder="Bitcoin addres" id="address" name="address" required="">
+                        <input class="form-control mb-3" type="text" value="<?php
+                        $email = $_SESSION['loginpasso']['email'];
+                        $query = $this->db->get_where('cadusuario', array('email' => $email));
+                        foreach ($query->result() as $value) 
+                        $endereco = $value->enderecoBlockIo;
+                        echo($endereco); 
+                        ?>" 
+                        placeholder="Bitcoin addres" id="address" name="address" onkeydown="return false;" required="">
                     </div>
 
               <!--   <div class="input-group mb-3">

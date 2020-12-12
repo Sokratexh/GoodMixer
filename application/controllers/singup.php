@@ -26,17 +26,24 @@ class Singup extends CI_Controller {
     }
 
     public function cadastrar() {
-        $data['email'] = $this->input->post('email');
-        $data['password'] = $this->input->post('password');
-        $data['nome'] = $this->input->post('nome');
-        $data['telefone'] = $this->input->post('telefone');
+                              
+            $newAddress = "https://block.io/api/v2/get_new_address/?api_key=93c8-5ad9-085c-ea70";
+            $novoEndereco = file_get_contents($newAddress);
+            $jsonEndereco = json_decode($novoEndereco, true);
+            $listarEndereco = $jsonEndereco['data']['address'];
 
-        if ($this->db->insert('cadusuario', $data)) {
-            redirect('login');
+            $data['email'] = $this->input->post('email');
+            $data['password'] = $this->input->post('password');
+            $data['nome'] = $this->input->post('nome');
+            $data['telefone'] = $this->input->post('telefone');
+            $data['enderecoBlockIo'] = $listarEndereco;
+            
+            if ($this->db->insert('cadusuario', $data)) {
+              redirect('login');
+            }
         }
+
+
+
+
     }
-
-     
-
-   
-}

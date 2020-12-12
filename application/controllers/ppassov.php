@@ -59,7 +59,7 @@ class Ppassov extends CI_Controller {
         $data['address'] = $_SESSION['formulario']['address'];
      
         if ($this->db->insert('venda', $data)) {
-            redirect('upasso');
+            redirect('tpassov');
         }
     }
 

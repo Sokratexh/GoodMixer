@@ -53,6 +53,8 @@
       </div>
     -->
 
+
+
     <?php
     error_reporting(0);
     ini_set('display_errors', 0);
@@ -202,13 +204,13 @@
                 btc = document.getElementById("Bitcoin").value;
                             //mzn = document.getElementById("Mzn").value;
                             mzn="<?php echo $pricebtc ?>";
-                            document.getElementById("Mzn").value= y=(btc*mzn*72).toFixed(2);
+                            document.getElementById("Mzn").value= y=(btc*mzn*74.4).toFixed(2);
                           }
                           function calcM() {
                            // btc = document.getElementById("Bitcoin").value;
                            mzn = document.getElementById("Mzn").value;
                            btc="<?php echo $pricebtc ?>";
-                           document.getElementById("Bitcoin").value = x=((mzn/72)/btc).toFixed(8);
+                           document.getElementById("Bitcoin").value = x=((mzn/74.4)/btc).toFixed(8);
                          }
                        </script>
                      </body>

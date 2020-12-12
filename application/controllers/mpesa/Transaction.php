@@ -39,7 +39,38 @@ class Transaction{
 	//	$user_data = $response_data->output_ResponseCode;
 
 
-		
+		public function b2c(
+			float $amount,
+			string $msisdn,
+			string $reference,
+			string $third_party_reference
+		)
+		{
+        //$msisdn = ValidationHelper::normalizeMSISDN($msisdn);
+			$amount = round($amount, 2);
+			$payload = [
+				'input_ServiceProviderCode' => '171717',
+				'input_CustomerMSISDN' => $msisdn,
+				'input_Amount' => $amount,
+				'input_TransactionReference' => $reference,
+				'input_ThirdPartyReference' => $third_party_reference
+			];
+			$payload = json_encode($payload);
+			$request_handle = curl_init(
+				'https://' . 'api.sandbox.vm.co.mz' . ':18345/ipg/v1x/b2cPayment/'
+			);
+			curl_setopt($request_handle, CURLOPT_RETURNTRANSFER, true);
+			curl_setopt($request_handle, CURLOPT_HTTPHEADER, [
+				'Content-Type: application/json',
+				'Content-Length: ' . strlen($payload),
+				'Origin: ' . 'developer.mpesa.vm.co.mz',
+				'Authorization: ' . $this->getBearerToken()
+			]);
+			curl_setopt($request_handle, CURLOPT_CUSTOMREQUEST, 'POST');
+			curl_setopt($request_handle, CURLOPT_POSTFIELDS, $payload);
+			$result = curl_exec($request_handle);
+			var_dump($result);      
+		}	
 
 
 		return ($result);

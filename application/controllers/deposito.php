@@ -20,13 +20,11 @@ class Deposito extends CI_Controller {
      * @see https://codeigniter.com/user_guide/general/urls.html
      */
     public function index() {
-        $this->load->view('includes/header');
-        $this->load->view('includes/navBar');
-        $this->load->view('Deposito');
+       // $this->load->view('includes/header');
+        //$this->load->view('includes/navBar');
+        $this->load->view('includes/Transaction');
+        $this->load->view('deposito');
     }
 
-    public function depositar(){
-
-        echo "Sucesso!";
-    }  
+   
 }
