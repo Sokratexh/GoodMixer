@@ -47,7 +47,8 @@
 }
 
 .espacoDLogout{
-    margin-left: 45%;
+    margin-left: 37%;
+    position: relative;
 }
 
 .noto{
@@ -72,12 +73,12 @@
 
 .detalhes{
     text-align: left;
-    margin-left: 35%;   
+       
 }
 
 .impr {
-    text-align: center;
-    font-size: 15px
+    
+    font-size: 15px;
 }
 
 *, *:before, *:after {

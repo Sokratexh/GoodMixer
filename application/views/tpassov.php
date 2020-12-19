@@ -2,36 +2,32 @@
   <div class="container">
     <div class="row">
       <div class="col-md-12">
-        <div class="lead">Detalhes da transação<hr></div>
-        <div class="text-center josefin">
+        <div class="lead">Vender (Btc-Mzn)<hr></div>
+        <div class="text-center">
           <label><h5>Detalhes da transação</h5></label>
-
         </div>
                <!-- <div class="text-center mt-5">
                     <strong>QR code  
                     </strong>
                 </div>
               -->
-              <?php
+              <div class="card  card-columns mx-auto d-flex justify-content-center col-12" style="width: 21rem;">
+                <div class="card-body">
+                  <?php 
+                  $email = $_SESSION['loginpasso']['email'];
+                  $query = $this->db->get_where('cadusuario', array('email' => $email));
 
-            //$endereco = $_SESSION['formulario']['address'];
-           // $valormzn = $_SESSION['formulario']['fees'];
-            //$valorbtc = $_SESSION['formulario']['valor'];
-            //$telefone = $_SESSION['']['telefone'];
-              $email = $_SESSION['loginpasso']['email'];
-
-              $query = $this->db->get_where('cadusuario', array('email' => $email));
-              
-              foreach ($query->result() as $value) 
-                $telefone = $value->telefone;
-                $endereco = $value->enderecoBlockIo;
-                $nome = $value->nome;
-              ?>
-              <div class="detalhes mt-4">
-                <p> <strong>Nome:</strong> <?php echo ($nome); ?></p>
-                <p> <strong>Email:</strong> <?php echo ($email); ?></p>
-                <p> <strong>Telefone:</strong> <?php echo ($telefone); ?></p>
-                
+                  foreach ($query->result() as $value) 
+                    $telefone = $value->telefone;
+                  $endereco = $value->enderecoBlockIo;
+                  $nome = $value->nome;
+                  ?>
+                  <div class="detalhes mt-4">
+                    <p> <strong>Nome:</strong> <?php echo ($nome); ?></p>
+                    <p> <strong>Email:</strong> <?php echo ($email); ?></p>
+                    <p> <strong>Conta Mpesa:</strong> <?php echo ($telefone); ?></p>              
+                  </div>
+                </div>
               </div>
               <div class="d-flex justify-content-center mt-5">
                 <div class="col-md-4">
@@ -40,8 +36,6 @@
               </div>
             </div>
           </div>
-
-
         </div>
       </div>
     </div>
@@ -62,7 +56,7 @@
 
         Swal.fire({
           icon: 'success',
-          title: 'Bad!',
+          title: '!',
           text: '!Pedido Submetido Com Sucesso!',
 
         })

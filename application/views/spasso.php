@@ -1,22 +1,29 @@
 <div class="espaco1"></div>
 <div class="container">
-  <form method="post" action="<?php base_url();?>tpassov/enviarCompra">
-    <div class="form-row justify-content-center">
-      <div class="form-group col-md-6">
-        <label for="inputEmail4"><strong>Conta Mpesa</strong></label>
-        <input type="number" class="form-control" id="telefone" name="telefone" placeholder="Ex: 258840000001" required="">
-      </div>
+  <div class="row justify-content-center">
+    <div class="col-md-10">
+      <div class="lead">Comprar (Mzn-Btc)<hr></div>
+      <form method="post" action="<?php base_url();?>tpassov/enviarCompra">
+        <div class="row justify-content-center">
+          <div class="col-4">
+            <label  for="inlineFormInputGroup">Telefone</label>
+            <div class="input-group mb-2">
+              <div class="input-group-prepend">
+                <div class="input-group-text">+258</div>
+                <input type="text" class="form-contro mb-20" id="telefone" name="telefone" pattern="84\d{7}" placeholder="" required="" oninvalid="this.setCustomValidity('Verifique se digitou corretamente o número de telefone')" oninput="setCustomValidity('')">
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 ml-3">
+            <hr>
+            <button type="submit" id="btx" class="btn btn-info btn-block">Efectuar pedido!</button>
+            <hr>
+          </div>
+        </div>  
+      </form>
     </div>
-
-    <div class="row justify-content-center">
-      <div class="col-md-6">
-        <hr>
-        <button type="submit" id="btx" class="btn btn-info btn-block">Efectuar pedido!</button>
-      </div>
-    </div>
-  </form>
+  </div>
 </div>
-
 <footer class="navbar fixed-bottom navbar-expand-lg text-white"  style="background-color: #1282A2">
   <!-- Footer Links -->
   <div class="container mt-2">
@@ -26,7 +33,6 @@
       </div>
     </div>
   </div>
-  <!-- Footer Links -->
 </footer>
 </script>
 </body>

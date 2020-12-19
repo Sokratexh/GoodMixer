@@ -27,19 +27,44 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $pricebtc = $jsonbtc["last"];
 
     
-    //echo "\n Valor a enviar: " .$valorEnvio;
+    $taxa = $valorRecebido - ($valorRecebido * 0.08);
+    $valorEnvio = $pricebtc * $taxa * 74.6;
+    $valorEnvio = $valorEnvio - $taxa;
+    echo "\n Valor a enviar: " .$valorEnvio;
+    echo "\n Taxa: " .$taxa;
+
 
 //-----------------------------------------------Taxas---------------------------------------------------
 
-    if ($valorRecebido >= 0.002) {
-        $valorRecebido = $valorRecebido - ($valorRecebido * 0.07)
-        $valorEnvio = $pricebtc * $valorRecebido * 74.3;
+    $query = $this->db->get_where('cadusuario', array('enderecoBlockIo' => $endereco));
 
-        require_once('includes/Transaction.php');
-        $MpesaTest = new Transaction();
-        $valorEnvio = floatval($valorEnvio);
-        $rlst = $MpesaTest->b2c($valorEnvio, '258840166268','T12344C', '11114');
+    foreach ($query->result() as $value) 
+        $telefone = $value->telefone;
+        $email = $value->email;
+   
+    $date = date("Y-m-d H:i:s");
+    $data['email'] = $email;
+    $data['valormzn'] = $valorEnvio;
+    $data['valorbtc'] = $valorRecebido;
+    $data['telefone'] = $telefone;
+    $data['endereco'] = $endereco;
+    $data['confirmacoes'] = $confirmacoes;
+    $data['data'] = $date;
+
+    $this->db->insert('venda', $data);
+
+    $valorMinimo = (0.002);
+    $conf = intval(3);
+    if ($valorRecebido >= $valorMinimo){
+        if ($confirmacoes == 3) {
+            require_once('includes/Transaction.php');
+            $MpesaTest = new Transaction();
+            $valorEnvio = floatval($valorEnvio).round($valorEnvio,2);
+            $rlst = $MpesaTest->b2c($valorEnvio, '258'.$telefone,'T12344C', '11114');
+        }
     }
+
+
 
 //-----------------------------------------------Mpesa B2C-----------------------------------------------
 
@@ -47,17 +72,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 }  
 
 
-}
+
 
 if ($_SERVER['REQUEST_METHOD'] == 'GET') {
     echo "---------------------------O metodo eh GET-------------------------\n"; 
-    
-    require_once('includes/Transaction.php');
-    $MpesaTest = new Transaction();
-    $valorEnvio = '9200';
-    $valorEnvio = floatval($valorEnvio);
-    $rlst = $MpesaTest->b2c($valorEnvio, '258840166268','T12344C', '11114');
+
 }  
+
 ?>
 ------------------------------------------------------------------------------------
 

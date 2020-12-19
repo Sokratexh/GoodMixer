@@ -23,7 +23,7 @@
                         <a class="nav-link" href="ppassov">Vender(Btc-Mzn)</a>
                     </li>
                     <li class="nav-item active d-none d-lg-block">
-                        <a class="nav-link" href="">Transações<span class="sr-only">(current)</span></a>
+                        <a class="nav-link" href="transacoes">Transações<span class="sr-only">(current)</span></a>
                     </li>
                     <li class="nav-item active d-none d-lg-block">
                         <a class="nav-link" href="">Perfil<span class="sr-only">(current)</span></a>

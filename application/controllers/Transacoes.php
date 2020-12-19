@@ -2,7 +2,7 @@
 
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-class ComoF extends CI_Controller {
+class Transacoes extends CI_Controller {
 
     /**
      * Index Page for this controller.
@@ -21,11 +21,12 @@ class ComoF extends CI_Controller {
      */
     public function index() {
         $this->load->view('includes/header');
-        //$this->load->view('includes/navBar');
-        $this->load->view('comoF');
+        $this->load->view('includes/navBarlogout');
+        $this->load->view('transacoes');
     }
 
-    public function buscarCompra (){
+    public function buscarTransacoes(){
+         
     
 
     }

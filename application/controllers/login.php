@@ -35,7 +35,7 @@ class Login extends CI_Controller {
         $this->db->where('password', $password);
         $data['cadusuario'] = $this->db->get('cadusuario')->result();
         $_SESSION['loginpasso'] = $_POST;
-
+        
 
 
         if (count($data['cadusuario']) == 1) {
@@ -50,12 +50,12 @@ class Login extends CI_Controller {
             
         } else {
 
-           $this->session->set_flashdata('msg',"Email enviado com sucesso!");
-           $this->session->set_flashdata('msg_class','alert_sucess');
+         $this->session->set_flashdata('msg',"Email enviado com sucesso!");
+         $this->session->set_flashdata('msg_class','alert_sucess');
 
-           $_SESSION['msn'] = "<div class='alert alert-danger'> E-mail ou senha invalido!";
-           redirect('login');
-       }
-   }
+         $_SESSION['msn'] = "<div class='alert alert-danger'> E-mail ou senha invalido!";
+         redirect('login');
+     }
+ }
 
 }

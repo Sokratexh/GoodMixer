@@ -8,36 +8,36 @@
     <div class="col-lg-6  d-none d-lg-block">
       <div class="josefin mt-2 "> 
         <h2>Descubra o Mundo das <p class="mt-2"> CriptoMoedas</h2>
+        </div>
+        <p class="lead d-none d-lg-block mt-3" >Faça parte desta crescente comunidade cripto, proporcionando inclusão financeira de forma simples e segura.
+        </p>
       </div>
-      <p class="lead d-none d-lg-block mt-3" >Faça parte desta crescente comunidade cripto, proporcionando inclusão financeira de forma simples e segura.
-	</p>
-    </div>
-    <div class="espaco" ></div>
-    <div class="col-lg-6">
-      <div class="esquerda">
-        <div class="form">
-          <div class="row">
-            <div class="col-md-12 lead"><label>Bitcoin</label>
-              <input class="form-control form-control-lg" type="number" oninput="calcB()" onchange="calcB()" placeholder="Bitcoin" id="Bitcoin">
-            </div>
-          </div>
-          <div class="espaco">
+      <div class="espaco" ></div>
+      <div class="col-lg-6">
+        <div class="esquerda">
+          <div class="form">
             <div class="row">
-              <div class="col-md-7 lead">
-                <label>Metical</label>
-                <input class="form-control" type="number"  oninput="calcM()" onchange="calcM()" placeholder="Metical" id="Mzn" step="0.00000001"> 
-              </div>                                       
-              <div class="col-md-5">
-                <hr>
-                <button type="submit" class="btn btn-info btn-block mt-1" onclick="location.href = 'ppasso';">Continuar</button>
-                <hr>
-              </div> 
+              <div class="col-md-12 lead"><label>Bitcoin</label>
+                <input class="form-control form-control-lg" type="number" oninput="calcB()" onchange="calcB()" placeholder="Bitcoin" id="Bitcoin">
+              </div>
+            </div>
+            <div class="espaco">
+              <div class="row">
+                <div class="col-md-7 lead">
+                  <label>Metical</label>
+                  <input class="form-control" type="number"  oninput="calcM()" onchange="calcM()" placeholder="Metical" id="Mzn" step="0.00000001"> 
+                </div>                                       
+                <div class="col-md-5">
+                  <hr>
+                  <button type="submit" class="btn btn-info btn-block mt-1" onclick="location.href = 'ppasso';">Continuar</button>
+                  <hr>
+                </div> 
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
 
     <!--  <div class="espaco d-block d-lg-none">
           <div class="row">
@@ -196,7 +196,16 @@
                 </div>
               </div>
             </footer>
+            <script>
 
+                fetch('https://www.bitstamp.net/api/ticker/').then(function(response){
+                  return response.json();
+                })
+                .then(function(data){
+                  console.log(data);
+                });
+            
+            </script>
 
             <script>
 

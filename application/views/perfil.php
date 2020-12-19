@@ -7,7 +7,7 @@
 <div class="container">
  <div class="row justify-content-center">
    <div class="col-sm-6">
-    <div class="texto5 mt-4 lead"><strong>Nome do Usuario</strong></div>
+    <div class="texto5 mt-4 lead"><strong>Nome do Usuário</strong></div>
     <input class="form-control mt-2" type="text" required> 
   </div> 
   <div class="col-sm-4">
@@ -21,7 +21,7 @@
   <input class="form-control mt-2" type="text" required>
 </div> 
 <div class="col-sm-4">
-  <div class="texto5 mt-4 lead"><strong>Pais</strong></div>
+  <div class="texto5 mt-4 lead"><strong>País</strong></div>
   <input class="form-control mt-2" type="text" required>                        
 </div>
 </div>
@@ -31,7 +31,7 @@
   <input class="form-control mt-2" type="text" required> 
 </div> 
 <div class="col-sm-4">
-  <div class="texto5 mt-4 lead"><strong>Provincia</strong></div>
+  <div class="texto5 mt-4 lead"><strong>Província</strong></div>
   <input class="form-control mt-2" type="text" required>                        
 </div>
 </div>
@@ -41,14 +41,14 @@
   <input class="form-control mt-2" type="text" required> 
 </div> 
 <div class="col-sm-4">
-  <div class="texto5 mt-4 lead"><strong>Codigo Postal</strong></div>
+  <div class="texto5 mt-4 lead"><strong>Código Postal</strong></div>
   <input class="form-control mt-2" type="text" required>                        
 </div>
 </div>
 
 <div class="row justify-content-center">
   <div class="col-md-10 mt-4">
-      <button type="submit" class="btn btn-primary  btn-block btn-group-sm btn-info" >Gravar Alteracoes</button>
+      <button type="submit" class="btn btn-primary  btn-block btn-group-sm btn-info" >Gravar Alterações</button>
     <hr>
   </div>    
 </div>
