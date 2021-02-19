@@ -38,24 +38,7 @@
         </div>
       </div>
     </div>
-
-    <!--  <div class="espaco d-block d-lg-none">
-          <div class="row">
-              <div class="col-md-12">
-                  <div class="d-flex justify-content-between">
-                      <div class="p-2">Btc <p>?php echo $pricebtc; ?></p></div>
-                      <div class="p-2">Ltc <p>php echo $priceltc; ?></p></div>
-                      <div class="p-2">Eth <p>?php echo $pricethc; ?></p></div>
-                      <div class="p-2">Bch <p>?php echo $pricebch; ?></p></div>
-                  </div>
-              </div>
-          </div>
-      </div>
-    -->
-
-
-
-    <?php
+    <?php 
     error_reporting(0);
     ini_set('display_errors', 0);
     $urlbtc = "https://www.bitstamp.net/api/ticker/";
@@ -63,47 +46,22 @@
     $jsonbtc = json_decode($fgcbtc, true);
     $pricebtc = $jsonbtc["last"];
     ?>
-    <?php 
-    error_reporting(0);
-    ini_set('display_errors', 0); 
-    $urlltc = "https://www.bitstamp.net/api/v2/ticker/ltcusd/";
-    $fgcltc = file_get_contents($urlltc);
-    $jsonltc = json_decode($fgcltc, true);
-    $priceltc = $jsonltc["last"]; 
-    ?>
-    <?php
-    error_reporting(0);
-    ini_set('display_errors', 0);
-    $urlthc = "https://www.bitstamp.net/api/v2/ticker/ethusd/";
-    $fgcthc = file_get_contents($urlthc);
-    $jsonthc = json_decode($fgcthc, true);
-    $pricethc = $jsonthc["last"];
-    ?>
-    <?php
-    error_reporting(0);
-    ini_set('display_errors', 0);
-    $urlbch = "https://www.bitstamp.net/api/v2/ticker/bchusd/";
-    $fgcbch = file_get_contents($urlbch);
-    $jsonbch = json_decode($fgcbch, true);
-    $pricebch = $jsonbch["last"]; 
-    ?>
-
     <div class="row">
       <div class="col-md-3 mt-2  d-none d-lg-block">
         <img src="<?php base_url(); ?>img/icons/btc.svg" width="35px" height="35px" class="rounded" alt="Bitcoin">
-        <a class="lead"> Bitcoin:  <?php echo $pricebtc?>$ </a>
+        <a class="lead"> Bitcoin: <strong id="btcpreco" class="lead">0</strong>$</a>
       </div>
       <div class="col-md-3 mt-2  d-none d-lg-block">
         <img src="<?php base_url(); ?>img/icons/eth.svg"  width="35px" height="35px" class="rounded" alt="Ethereum">
-        <a class="lead"> Ethereum: <?php echo $pricethc?>$</a>
+        <a class="lead"> Ethereum: <strong id="ethpreco" class="lead">0</strong>$</a>
       </div>
       <div class="col-md-3 mt-2  d-none d-lg-block">
         <img src="<?php base_url(); ?>img/icons/ltc.svg"  width="35px" height="35px" class="rounded" alt="Litecoin">
-        <a class="lead"> Litecoin: <?php echo $priceltc?>$</a>
+        <a class="lead"> Litecoin: <strong id="ltcpreco" class="lead">0</strong>$</a>
       </div>
       <div class="col-md-3 mt-2  d-none d-lg-block">
         <img src="<?php base_url(); ?>img/icons/btc.svg"  width="35px" height="35px" class="rounded" alt="Bitcoin Cash">
-        <a class="lead"> Bitcoin Cash: <?php echo $pricebch?>$</a>
+        <a class="lead"> Bitcoin Cash: <strong id="bchpreco" class="lead">0</strong>$</a>
       </div>
     </div>
 
@@ -139,8 +97,6 @@
         </div>
       </div>
     </div>
-
-
   </div>
   <hr>
   <footer class=" container text-grey">
@@ -196,32 +152,69 @@
                 </div>
               </div>
             </footer>
-            <script>
 
-                fetch('https://www.bitstamp.net/api/ticker/').then(function(response){
-                  return response.json();
-                })
-                .then(function(data){
-                  console.log(data);
+            <script>
+             function startLiveUpdate(){
+              const textViewCont = document.getElementById('btcpreco');
+              setInterval(function(){
+                fetch("<?php echo base_url('application/views/includes/apibtc.php');?>").then(function(response){
+                  const exemplo = response.json();
+                  return exemplo;
+                }).then(function(data){
+                  btcpreco.textContent = data.btcpreco;
+                }).catch(function(error){
+                  console.log(error);
                 });
-            
-            </script>
+              },7000);
 
-            <script>
+              setInterval(function(){
+                fetch("<?php echo base_url('application/views/includes/apiltc.php');?>").then(function(response){
+                  return response.json();
+                }).then(function(dataltc){
+                  ltcpreco.textContent = dataltc.ltcpreco;
+                }).catch(function(error){
+                  console.log(error);
+                });
+              },7000);
 
-              function calcB() {
-                btc = document.getElementById("Bitcoin").value;
-                            //mzn = document.getElementById("Mzn").value;
-                            mzn="<?php echo $pricebtc ?>";
-                            document.getElementById("Mzn").value= y=(btc*mzn*74.4).toFixed(2);
-                          }
-                          function calcM() {
-                           // btc = document.getElementById("Bitcoin").value;
-                           mzn = document.getElementById("Mzn").value;
-                           btc="<?php echo $pricebtc ?>";
-                           document.getElementById("Bitcoin").value = x=((mzn/74.4)/btc).toFixed(8);
-                         }
-                       </script>
-                     </body>
+              setInterval(function(){
+                fetch("<?php echo base_url('application/views/includes/apieth.php');?>").then(function(response){
+                  return response.json();
+                }).then(function(dataeth){
+                  ethpreco.textContent = dataeth.ethpreco;
+                }).catch(function(error){
+                  console.log(error);
+                });
+              },7000);
 
-                     </html>
+              setInterval(function(){
+                fetch("<?php echo base_url('application/views/includes/apibch.php');?>").then(function(response){
+                  return response.json();
+                }).then(function(databch){
+                  bchpreco.textContent = databch.bchpreco;
+                }).catch(function(error){
+                  console.log(error);
+                });
+              },7000);
+            }
+
+            document.addEventListener('DOMContentLoaded', function(){
+              startLiveUpdate();
+            });
+
+          </script>
+          <script>
+            function calcB() {
+              btc = document.getElementById("Bitcoin").value;
+              mzn = "<?php echo $pricebtc ?>";
+              document.getElementById("Mzn").value = y = (btc*mzn*75).toFixed(2);
+            }
+
+            function calcM(exemplo) {
+              mzn = document.getElementById("Mzn").value;
+              btc = "<?php echo $pricebtc ?>";
+              document.getElementById("Bitcoin").value = x = ((mzn/75)/btc).toFixed(8);
+            }
+          </script>
+        </body>
+        </html>

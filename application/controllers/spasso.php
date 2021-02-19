@@ -32,26 +32,9 @@ class Spasso extends CI_Controller {
         $this->load->view('spasso');
     }
 
-    public function logar() {
-        $email = $this->input->post('email');
-        $password = $this->input->post('password');
-
-        $this->db->where('email', $email);
-        $this->db->where('password', $password);
-        $data['cadusuario'] = $this->db->get('cadusuario')->result();
-
-        if (count($data['cadusuario']) == 1) {
-            $dados['email'] = $data['cadusuario'][0]->nome;
-            $dados['password'] = $data['cadusuario'][0]->IdCadastro;
-            $dados['logado'] = true;
-            $this->session->set_userdata($dados);
-            redirect('ppasso');
-        }
-    }
-
     public function ultimoCad() {
         $data = $_SESSION['formulario']['address'];
-        $data = $_SESSION['formulario']['fees'];
+        $data = $_SESSION['formulario']['metical'];
         //['address'] = $this->input->post('adress');
         //$data['fees'] = $this->input->post('fees');
 

@@ -1,9 +1,9 @@
-<div class="espaco"></div>
+ <div class="espaco"></div>
 <div class="container ">
     <div class="row justify-content-center">
         <div class="col-md-10">
             <div class="lead">Comprar (Mzn-Btc)<hr></div>
-            <form method="post" action="<?php base_url();?>ppasso/gravarVar">
+            <form method="post" action="<?php base_url();?>ppasso/armazenar">
                 <div class="row justify-content-center">
                     <div class="col-md-10">
                         <div class="texto5 mb-2 lead"><label><strong>Digite o endereço do destinatário</strong></label></div>
@@ -13,20 +13,20 @@
                 <div class="row justify-content-center">
                     <div class="col-md-7 mb-3">
                         <hr> 
-                        <input class="range-slider__range " type="range" value="10" min="300" max="10000" step="10"  id="Bitcoin" name="fees" 
-                        oninput="calcB()"  onChange="calcB(), printValue('fees')">
+                        <input class="range-slider__range" type="range" value="10" min="300" max="4000" step="10"  id="idMetical" name="metical" 
+                        oninput="calcB()"  onChange="calcB(), printValue('metical')">
                         <hr>
                     </div>
                     <div class="col-md-3"> 
                         <hr>
-                        <div class="impr lead"> <a id="fees" name="fees"></a> Mzn</div>
+                        <div class="impr lead"> <a id="metical" name="metical"></a> Mzn</div>
                         <hr>
                     </div>
                 </div>
                 <div class="row justify-content-center">
                     <div class="col-md-6">
                         <div class="texto5 mb-2 lead"><strong>Valor em bitcoins</strong></div>
-                        <input class="form-control" type="text"  oninput="calcM()" onchange="calcM()" value=""  id="Mzn"
+                        <input class="form-control" type="text"  oninput="calcM()" onchange="calcM()" value=""  id="valorbtc"
                         name="valor" step="1e-8" min="0.0001" onkeydown="return false;" required>                                           
                     </div>                                       
                     <div class="col-md-4">
@@ -53,8 +53,8 @@
 </footer>
 
 <script>
-    var slider = document.getElementById("Bitcoin");
-    var output = document.getElementById("fees");
+    var slider = document.getElementById("idMetical");
+    var output = document.getElementById("metical");
     output.innerHTML = slider.value;
 
     slider.oninput = function () {
@@ -72,15 +72,19 @@ $pricebtc = $jsonbtc["last"];
 <script>
 
     function calcB() {
-        btc = document.getElementById("Bitcoin").value;
-        mzn="<?php echo $pricebtc ?>";
-        document.getElementById("Mzn").value= y=((btc/73)/mzn).toFixed(8);
+        valormetical = document.getElementById("idMetical").value;
+        btcdolar="<?php echo $pricebtc ?>";
+        valorMeticalResultante = (valormetical - (valormetical * 0.07 )) - 74.8;
+        taxa = valormetical - valorMeticalResultante;
+
+        valorbtc = ((valorMeticalResultante / 74.8) / btcdolar).toFixed(8);
+        document.getElementById("valorbtc").value = valorbtc;
     }
     function calcM() {
-     mzn = document.getElementById("Mzn").value;
-     btc="<?php echo $pricebtc ?>";
-     document.getElementById("Bitcoin").value =x=(0).toFixed(8);
- }
+       mzn = document.getElementById("valorbtc").value;
+       btc="<?php echo $pricebtc ?>";
+       document.getElementById("IdMetical").value = x = (0).toFixed(8);
+   }
 </script>
 </body>
 </html>

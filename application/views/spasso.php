@@ -21,6 +21,16 @@
           </div>
         </div>  
       </form>
+      <div class="lead col-10 mt-3  mx-auto justify-content-center">
+        <div class="lead ml-5">Após Efectuar o pedido, verifique a tela do seu telefone e conclua a transação.</div>
+        <?php 
+        error_reporting(0);
+        ini_set('display_errors', 0);
+        $CadInvalido = $_SESSION['msnmpesa'];
+        strval($CadInvalido);
+        echo $CadInvalido;
+        ?>
+      </div>
     </div>
   </div>
 </div>

@@ -26,58 +26,41 @@ class Tpassov extends CI_Controller {
     }
 
     public function index() {
-        // $this->verificar_sessao();
-        //  $this->load->database();
-        //$this->db->where('idCadastro', '1');
-        //$dados['pedidos'] = $this->db->insert_id()->result();
-        //$dados['cadusuario'] = $this->db->get('cadusuario')->result();
+      $this->verificar_sessao();
       $this->load->view('includes/header');
       $this->load->view('includes/navBarlogout');
       $this->load->view('tpassov');
     }
 
-    public function logar() {
-      $email = $this->input->post('email');
-      $password = $this->input->post('password');
-
-      $this->db->where('email', $email);
-      $this->db->where('password', $password);
-      $data['cadusuario'] = $this->db->get('cadusuario')->result();
-
-      if (count($data['cadusuario']) == 1) {
-        $dados['email'] = $data['cadusuario'][0]->nome;
-        $dados['password'] = $data['cadusuario'][0]->IdCadastro;
-        $dados['logado'] = true;
-        $this->session->set_userdata($dados);
-        redirect('tpasso');
-      }
-    }
-
+//------------------------------------------Gravar pedido MZN-BTC-------------------------------------------
 
     public function enviarCompra(){
       $_SESSION['ultimopasso'] = $_POST;
-      $data['valormzn'] = $_SESSION['formulario']['fees'];
-      $data['valorbtc']= $_SESSION['formulario']['valor'];
-      $data['endereco']= $_SESSION['formulario']['address'];
+      $dataCompra = date("Y-m-d H:i:s");
+      $data['valormzn'] = $_SESSION['formularioVenda']['metical'];
+      $data['valorbtc']= $_SESSION['formularioVenda']['valor'];
+      $data['endereco']= $_SESSION['formularioVenda']['address'];
       $data['telefone'] = $_SESSION['ultimopasso']['telefone'];
       $data['email'] = $_SESSION['loginpasso']['email'];
+      $data['dataCompra'] = $dataCompra;
 
-      $this->db->insert('UltimoCadCompra', $data);
+      $this->db->insert('ultimocadcompra', $data);
       $this->mpesaC2B();
-       // $this->enviarC();
+      //$this->enviarC();
 
 
     }
 
     public function mpesaC2B(){
-      $valormzn = $_SESSION['formulario']['fees'];
+      $valormzn = $_SESSION['formularioVenda']['metical'];
       $telefone = $_SESSION['ultimopasso']['telefone'];
+      $valorbtc = $_SESSION['formularioVenda']['valor'];
       $stelefone = strval($telefone);
 
       include("mpesa/Transaction.php"); 
 
       $MpesaTest = new Transaction();
-      $Rsl = $MpesaTest->c2b($valormzn, $stelefone,'T12344C', '11114');
+      $Rsl = $MpesaTest->c2b($valormzn, '258'.$stelefone,'T12344C', '11114');
 
       $response_data = json_decode($Rsl);
       print_r($response_data);
@@ -86,39 +69,50 @@ class Tpassov extends CI_Controller {
 
       $stdInstance = json_decode($Rsl);
       echo "<p>Resultado: ". $stdInstance->output_ResponseCode . PHP_EOL;
+      $idTransacao = $stdInstance->output_TransactionID;
+      $descricaoResposta = $stdInstance->output_ResponseDesc;
       $resultado = $stdInstance->output_ResponseCode;
       $valorSucesso = "INS-0";
 
+//------------------------------------------Gravar Resposta Mpesa------------------------------------------
+      $date = date("Y-m-d H:i:s");
+      $data['email'] = $_SESSION['loginpasso']['email'];
+      $data['telefone'] = $telefone;
+      $data['valormzn'] = $valormzn;
+      $data['codigo_resposta'] = $resultado;
+      $data['descricao_resposta'] = $descricaoResposta;
+      $data['id_transacao'] = $idTransacao;
+      $data['data'] = $date;
+
+      $this->db->insert('mpesaresp', $data);
+
+//------------------------------------------------Enviar BTC-----------------------------------------------
       if ($resultado == $valorSucesso) {
 
-        echo "<p>*******Valido*******";
-        require_once('mpesa/block_io.php');
-            $apiKey = "8e65-430b-128d-6ac8"; // bb97-734c-8bd8-aa88
+            require_once('mpesa/block_io.php');
+            $apiKey = "b676-3d72-54f1-29b8"; // bb97-734c-8bd8-aa88
             $version = 2; // API version
             $pin = "JtrdxddfvbK";
             $block_io = new BlockIo($apiKey, $pin, $version);
-
-     //  $getbalance = $block_io->get_balance();
-
-//        var_dump($getbalance); 
-
-       // $this->enviarC(); 
-            echo "<p> Teste!";
         //-----------------------------------------------------------------------------
-        //$newAddress = $block_io->get_new_address();
-            $getbalance = $block_io->get_balance();
 
-  //$ResultWithdrawal = $block_io->withdraw(array('amounts' => '0.00213329', 'to_addresses' => 'mv4rnyY3Su5gjcDNzbMLKBQkBicCtHUtFB'));
+            error_reporting(0);
+            ini_set('display_errors', 0);
+            
+            $montante = $valormzn - ($valormzn * 0.03) - 75.5;
+            $valorEnvio = ($montante / 75.5) / $valorbtc;
+            $valorEnvio = $valorEnvio - $taxa;
+    
 
-            $balancehistory = $block_io->get_address_balance(array('type' => 'sent'));
+            $endereco = $_SESSION['formularioVenda']['address'];
+            strval($endereco);
+            strval($valorEnvio);     
 
+           // $ResultadoWithdrawal = $block_io->withdraw(array('amounts' => $valorEnvio, 'to_addresses' => $endereco));
 
-  //var_dump($newAddress);  
-            var_dump($getbalance); 
-            echo "<p>"; 
-  //var_dump($ResultWithdrawal);  
-            echo "<p>"; 
-            var_dump($balancehistory);  
+            //var_dump($ResultadoWithdrawal);  
+            redirect('home');
+
 
 
 
@@ -139,6 +133,10 @@ class Tpassov extends CI_Controller {
 
    */     
 
+}else{
+
+   $CompraInvalida = $_SESSION['msnmpesa'] = "<div class='alert alert-danger'> Ocorreu um Erro no Processamento!";
+       redirect('spasso');
 }
 }
 public function enviarV(){

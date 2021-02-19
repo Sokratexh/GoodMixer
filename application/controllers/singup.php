@@ -27,33 +27,30 @@ class Singup extends CI_Controller {
 
     public function cadastrar() {
 
-        $this->load->library('form_validation');
-        $this->load->helper('form');
-        $this->form_validation->set_rules('email','email','required');
 
-        if ($this->form_validation->run() == False) {
-          // redirect('singup');
-            $this->index();
+        $newAddress = "https://block.io/api/v2/get_new_address/?api_key=b676-3d72-54f1-29b8";
+        $novoEndereco = file_get_contents($newAddress);
+        $jsonEndereco = json_decode($novoEndereco, true);
+        $listarEndereco = $jsonEndereco['data']['address'];
 
-        }else{
+        $dataCadastro = date("Y-m-d H:i:s");
+        $data['email'] = $this->input->post('email');
+        $data['password'] = $this->input->post('password');
+        $data['nome'] = $this->input->post('nome');
+        $data['telefone'] = $this->input->post('telefone');
+        $data['enderecoBlockIo'] = $listarEndereco;
+        $data['dataCadastro'] = $dataCadastro;
 
-          //$newAddress = "https://block.io/api/v2/get_new_address/?api_key=93c8-5ad9-085c-ea70";
-            //$novoEndereco = file_get_contents($newAddress);
-            //$jsonEndereco = json_decode($novoEndereco, true);
-           // $listarEndereco = $jsonEndereco['data']['address'];
+        if ($this->db->insert('cadusuario', $data)) {
+          redirect('login'); 
 
-            $data['email'] = $this->input->post('email');
-            $data['password'] = $this->input->post('password');
-            $data['nome'] = $this->input->post('nome');
-            $data['telefone'] = $this->input->post('telefone');
-            //$data['enderecoBlockIo'] = $listarEndereco;
-            
-            if ($this->db->insert('cadusuario', $data)) {
-              redirect('login');
+      }else{
 
-          }
-      }
-  }
+       $CadInvalido = $_SESSION['msncad'] = "<div class='alert alert-danger'> Erro ao Cadastrar!";
+       redirect('singup');
+
+   }
+}
 
 
 

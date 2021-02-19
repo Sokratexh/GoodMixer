@@ -19,7 +19,14 @@ class Login extends CI_Controller {
      * map to /index.php/welcome/<method_name>
      * @see https://codeigniter.com/user_guide/general/urls.html
      */
+    public function verificar_sessao() {
+        if ($this->session->userdata('logado') == true) {
+            redirect('ppasso');
+        }
+    }
+
     public function index() {
+        $this->verificar_sessao();
         $this->load->view('includes/header');
         $this->load->view('includes/navBarlogin');
         $this->load->view('includes/footer');
@@ -44,18 +51,13 @@ class Login extends CI_Controller {
             $dados['logado'] = true;
             $this->session->set_userdata($dados);
             redirect('ppasso');
-            $this->session->set_flashdata('msg',"Email enviado com sucesso!");
-            $this->session->set_flashdata('msg_class','alert_sucess');
 
             
         } else {
 
-         $this->session->set_flashdata('msg',"Email enviado com sucesso!");
-         $this->session->set_flashdata('msg_class','alert_sucess');
-
-         $_SESSION['msn'] = "<div class='alert alert-danger'> E-mail ou senha invalido!";
-         redirect('login');
-     }
- }
+           $loginInvalido = $_SESSION['msn'] = "<div class='alert alert-danger'> E-mail ou senha invalido!";
+           redirect('login');
+       }
+   }
 
 }

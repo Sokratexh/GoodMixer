@@ -32,44 +32,14 @@ class Ppasso extends CI_Controller {
         $this->load->view('ppasso');
     }
 
-    public function logar() {
-        $email = $this->input->post('email');
-        $password = $this->input->post('password');
-        $_SESSION['compra'] = $_POST;
-       
+    public function armazenar() {
 
-        $this->db->where('email', $email);
-        $this->db->where('password', $password);
-        $data['cadusuario'] = $this->db->get('cadusuario')->result();
+        $_SESSION['formularioVenda'] = $_POST;
+        $data['address'] = $_SESSION['formularioVenda']['address'];
+        $data['valormzn'] = $_SESSION['formularioVenda']['fees'];
+        $data['valorbtc']= $_SESSION['formularioVenda']['valor'];
 
-        if (count($data['cadusuario']) == 1) {
-            $dados['email'] = $data['cadusuario'][0]->nome;
-            $dados['password'] = $data['cadusuario'][0]->IdCadastro;
-            $dados['logado'] = true;
-            $this->session->set_userdata($dados);
-            redirect('ppasso');
-        }
-    }
-
-    //  public function armazenarVar() {
-    // $this->session['formulario']=$_POST;
-    // $this->load->library('session');
-    // $this->session->set_userdata('address');
-    //$this->session->set_userdata('fees');
-    //    $_SESSION['formulario'] = $_POST;
-    //  redirect('tpasso');
-    //}
-
-    public function gravarVar() {
-
-        $_SESSION['formulario'] = $_POST;
-        $data['address'] = $_SESSION['formulario']['address'];
-        $data['valormzn'] = $_SESSION['formulario']['fees'];
-        $data['valorbtc']= $_SESSION['formulario']['valor'];
-
-        if ($this->db->insert('compra', $data)) {
-            redirect('tpasso');
-        }
+        redirect('tpasso');
     }
 
     public function logout() {

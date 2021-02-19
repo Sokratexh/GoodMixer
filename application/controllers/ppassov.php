@@ -32,27 +32,6 @@ class Ppassov extends CI_Controller {
         $this->load->view('ppassov');
     }
 
-    public function logar() {
-        $email = $this->input->post('email');
-        $password = $this->input->post('password');
-        $_SESSION['compra'] = $_POST;
-       
-
-        $this->db->where('email', $email);
-        $this->db->where('password', $password);
-        $data['cadusuario'] = $this->db->get('cadusuario')->result();
-
-        if (count($data['cadusuario']) == 1) {
-            $dados['email'] = $data['cadusuario'][0]->nome;
-            $dados['password'] = $data['cadusuario'][0]->IdCadastro;
-            $dados['logado'] = true;
-            $this->session->set_userdata($dados);
-            redirect('upasso');
-        }
-    }
-
-    
-
     public function gravarVar() {
 
          redirect('tpassov');

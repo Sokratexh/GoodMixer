@@ -1,17 +1,17 @@
 <div class="espaco1"></div>
 <div class="container">
-   <form method="post" action="<?php base_url(); ?>singup/cadastrar">
+ <form method="post" action="<?php base_url(); ?>singup/cadastrar">
     <div class="form-row justify-content-center">
         <div class="form-group col-md-6">
-         <?php
-         $this->load->library('form_validation');
-         echo validation_errors("<div class='alert alert-danger'>","</div>");
-         ?>
-         <label for="inputEmail4">Email</label>
-         <input type="email" class="form-control" id="email" name="email" placeholder="Good@exemplo.com" required="" oninvalid="this.setCustomValidity('Verifique se digitou corretamente o email')" oninput="setCustomValidity('')">
-     </div>
- </div>
- <div class="form-row justify-content-center">
+           <?php
+           $this->load->library('form_validation');
+           echo validation_errors("<div class='alert alert-danger'>","</div>");
+           ?>
+           <label for="inputEmail4">Email</label>
+           <input type="email" class="form-control" id="email" name="email" placeholder="Good@exemplo.com" required="" oninvalid="this.setCustomValidity('Verifique se digitou corretamente o email')" oninput="setCustomValidity('')">
+       </div>
+   </div>
+   <div class="form-row justify-content-center">
     <div class="form-group col-md-6">
         <label for="inputPassword4">Password</label>
         <input type="password" class="form-control mb-2" id="password" name="password" placeholder="Password" required>
@@ -33,7 +33,7 @@
         <div class="input-group mb-2">
             <div class="input-group-prepend">
                 <div class="input-group-text">+258</div>
-                <input type="text" class="form-contro mb-20" id="telefone" name="telefone" pattern="84\d{7}" placeholder="" required="" oninvalid="this.setCustomValidity('Verifique se digitou corretamente o número de telefone')" oninput="setCustomValidity('')">
+                <input type="text" class="form-contro mb-20" id="telefone" name="telefone" pattern="84\d{7}" placeholder=" Vodacom (Conta Mpesa)" required="" oninvalid="this.setCustomValidity('Verifique se digitou corretamente o número de telefone')" oninput="setCustomValidity('')">
             </div>
         </div>
     </div>
@@ -46,6 +46,15 @@
     </div> 
 </div>
 </form>
+<div class="lead col-7 mt-3  mx-auto justify-content-center">
+    <?php 
+    error_reporting(0);
+    ini_set('display_errors', 0);
+    $CadInvalido = $_SESSION['msncad'];
+    strval($CadInvalido);
+    echo $CadInvalido;
+    ?>
+</div>
 </div>
 
 <footer class="navbar fixed-bottom navbar-expand-lg text-white"  style="background-color: #1282A2">

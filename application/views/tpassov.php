@@ -56,8 +56,8 @@
 
         Swal.fire({
           icon: 'success',
-          title: '!',
-          text: '!Pedido Submetido Com Sucesso!',
+          title: 'GM',
+          text: 'Pedido Submetido Com Sucesso!',
 
         })
 

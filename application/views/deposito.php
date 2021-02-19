@@ -27,8 +27,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $pricebtc = $jsonbtc["last"];
 
     
-    $taxa = $valorRecebido - ($valorRecebido * 0.08);
-    $valorEnvio = $pricebtc * $taxa * 74.6;
+    $taxa = $valorRecebido - ($valorRecebido * 0.07);
+    $valorEnvio = $pricebtc * $taxa * 75;
     $valorEnvio = $valorEnvio - $taxa;
     echo "\n Valor a enviar: " .$valorEnvio;
     echo "\n Taxa: " .$taxa;
@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     $this->db->insert('venda', $data);
 
-    $valorMinimo = (0.002);
+    $valorMinimo = (0.001);
     $conf = intval(3);
     if ($valorRecebido >= $valorMinimo){
         if ($confirmacoes == 3) {

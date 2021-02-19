@@ -26,31 +26,10 @@ class Tpasso extends CI_Controller {
     }
 
     public function index() {
-        // $this->verificar_sessao();
-        //  $this->load->database();
-        //$this->db->where('idCadastro', '1');
-        //$dados['pedidos'] = $this->db->insert_id()->result();
-        //$dados['cadusuario'] = $this->db->get('cadusuario')->result();
+        $this->verificar_sessao(); 
         $this->load->view('includes/header');
         $this->load->view('includes/navBarlogout');
         $this->load->view('tpasso');
-    }
-
-    public function logar() {
-        $email = $this->input->post('email');
-        $password = $this->input->post('password');
-
-        $this->db->where('email', $email);
-        $this->db->where('password', $password);
-        $data['cadusuario'] = $this->db->get('cadusuario')->result();
-
-        if (count($data['cadusuario']) == 1) {
-            $dados['email'] = $data['cadusuario'][0]->nome;
-            $dados['password'] = $data['cadusuario'][0]->IdCadastro;
-            $dados['logado'] = true;
-            $this->session->set_userdata($dados);
-            redirect('tpasso');
-        }
     }
 
 }

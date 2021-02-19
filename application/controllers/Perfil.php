@@ -19,7 +19,15 @@ class Perfil extends CI_Controller {
      * map to /index.php/welcome/<method_name>
      * @see https://codeigniter.com/user_guide/general/urls.html
      */
+
+    public function verificar_sessao() {
+        if ($this->session->userdata('logado') == false) {
+            redirect('login');
+        }
+    }
+    
     public function index() {
+        $this->verificar_sessao();
         $this->load->view('includes/header');
         $this->load->view('includes/navBarlogout');
         $this->load->view('perfil');

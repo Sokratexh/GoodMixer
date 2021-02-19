@@ -9,9 +9,9 @@
                 <div class="card  card-columns mx-auto d-flex justify-content-center col-12" style="width: 33rem;">
                   <div class="card-body">
                     <?php
-                    $endereco = $_SESSION['formulario']['address'];
-                    $valormzn = $_SESSION['formulario']['fees'];
-                    $valorbtc = $_SESSION['formulario']['valor'];
+                    $endereco = $_SESSION['formularioVenda']['address'];
+                    $valormzn = $_SESSION['formularioVenda']['metical'];
+                    $valorbtc = $_SESSION['formularioVenda']['valor'];
                     $email = $_SESSION['loginpasso']['email'];
                     ?>
                     <div class="detalhes text-left">
