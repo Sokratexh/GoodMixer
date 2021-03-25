@@ -36,15 +36,65 @@ class Ppasso extends CI_Controller {
 
         $_SESSION['formularioVenda'] = $_POST;
         $data['address'] = $_SESSION['formularioVenda']['address'];
-        $data['valormzn'] = $_SESSION['formularioVenda']['fees'];
+        $data['valormzn'] = $_SESSION['formularioVenda']['metical'];
         $data['valorbtc']= $_SESSION['formularioVenda']['valor'];
+        $address = $_SESSION['formularioVenda']['address'];
+        $valormzn = $_SESSION['formularioVenda']['metical'];
+        $valorbtc = $_SESSION['formularioVenda']['valor'];
+        strval($address);
+        strval($valorbtc);
 
-        redirect('tpasso');
+//--------------------Calculo da Taxa e envio------------------------------
+
+        $VerificarEndereco = "https://block.io/api/v2/is_valid_address/?api_key=8e65-430b-128d-6ac8&address=$address";
+
+        $Estado =  file_get_contents($VerificarEndereco);
+        $jsonEstado = json_decode($Estado, true);
+        $EstadoEndereco = $jsonEstado['data']['is_valid'];
+
+        if ($EstadoEndereco == true) {
+            redirect('tpasso');
+        }else{
+            $EnderecoInvalido = $_SESSION['msn'] = "<div class='alert alert-danger'> Endereço inválido!";
+           redirect('ppasso');
+       }
+
+         /*
+         if ($valormzn <= 1000) {
+            $TaxaEnvioRedeBtc = 0.00001030;
+        }else{
+            if ($valormzn > 1000 && $valormzn <= 3000 ) {
+                $TaxaEnvioRedeBtc = 0.00007000;
+            }else{
+                if ($valormzn > 3000) {
+                    $TaxaEnvioRedeBtc = 0.00008270;
+                }
+            }
+        }
+
+        $TaxaEnvioRedeBtc = number_format($TaxaEnvioRedeBtc, 8, '.', "");
+        */
+        
+        /*  require_once('mpesa/block_io.php');
+            $apiKey = "8e65-430b-128d-6ac8"; // bb97-734c-8bd8-aa88 // Main btc: b676-3d72-54f1-29b8
+            $version = 2; // API version
+            $pin = "JtrdxddfvbK";
+            $block_io = new BlockIo($apiKey, $pin, $version);
+
+            $custom_fee = "https://block.io/api/v2/get_network_fee_estimate/?api_key=$apiKey&amounts=$valorbtc&to_addresses=$address&priority=custom&custom_network_fee=$TaxaEnvioRedeBtc";
+          
+         
+            $TaxaRede = file_get_contents($custom_fee);
+            $jsonTaxaRede = json_decode($TaxaRede, true);
+            $MostrarTaxaRede = $jsonTaxaRede['data']['estimated_network_fee'];
+        */
+
+           // redirect('tpasso');
+        }
+
+        public function logout() {
+            $this->session->sess_destroy();
+            redirect('home');
+        }
+
     }
-
-    public function logout() {
-        $this->session->sess_destroy();
-        redirect('home');
-    }
-
-}

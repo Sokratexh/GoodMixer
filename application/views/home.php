@@ -18,7 +18,7 @@
           <div class="form">
             <div class="row">
               <div class="col-md-12 lead"><label>Bitcoin</label>
-                <input class="form-control form-control-lg" type="number" oninput="calcB()" onchange="calcB()" placeholder="Bitcoin" id="Bitcoin">
+                <input class="form-control form-control-lg" type="number" oninput="calcB()" onchange="calcB()" placeholder="Bitcoin" id="Bitcoin" min="0">
               </div>
             </div>
             <div class="espaco">
@@ -117,9 +117,9 @@
                 <h6 class="text-uppercase font-weight-bold">Sobre</h6>
                 <hr class="teal accent-3 mb-4 mt-0 d-inline-block mx-auto" style="width: 60px;">
                 <p>
-                  <a class="grey" href="#!">Sobre GoodMixer</a>
+                  <a class="grey" href="#!">Taxas</a>
                   <br>
-                  <a class="grey" href="#!">Carteiras</a>
+                  <a class="grey" href="#!">GoodMixer</a>
                   <br>
                   <a class="grey" href="#!">Reporte Erros</a>
                   <br>

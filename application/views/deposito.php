@@ -27,11 +27,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $pricebtc = $jsonbtc["last"];
 
     
-    $taxa = $valorRecebido - ($valorRecebido * 0.07);
+   // $taxa = $valorRecebido - ($valorRecebido * 0.07);
+    $taxa = $valorRecebido - 0.0002; // $taxa = amout received menos a taxa de 0.0002.
     $valorEnvio = $pricebtc * $taxa * 75;
-    $valorEnvio = $valorEnvio - $taxa;
-    echo "\n Valor a enviar: " .$valorEnvio;
-    echo "\n Taxa: " .$taxa;
+   // $valorEnvio = $valorEnvio - $taxa;
+    echo "\n Valor a enviar em metical: " .$valorEnvio;
+    echo "\n valor a enviar em btc: " .$taxa;
 
 
 //-----------------------------------------------Taxas---------------------------------------------------
@@ -40,8 +41,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     foreach ($query->result() as $value) 
         $telefone = $value->telefone;
-        $email = $value->email;
-   
+    $email = $value->email;
+
     $date = date("Y-m-d H:i:s");
     $data['email'] = $email;
     $data['valormzn'] = $valorEnvio;
@@ -61,6 +62,27 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $MpesaTest = new Transaction();
             $valorEnvio = floatval($valorEnvio).round($valorEnvio,2);
             $rlst = $MpesaTest->b2c($valorEnvio, '258'.$telefone,'T12344C', '11114');
+
+            $response_data = json_decode($rlst);
+            print_r($response_data);
+            $user_data = $response_data->output_ThirdPartyReference;
+
+            $stdInstance = json_decode($rlst);
+            echo "<p>Resultado: ". $stdInstance->output_ResponseCode . PHP_EOL;
+            $idTransacao = $stdInstance->output_TransactionID;
+            $descricaoResposta = $stdInstance->output_ResponseDesc;
+            $resultado = $stdInstance->output_ResponseCode;
+
+            $date = date("Y-m-d H:i:s");
+            $data['email'] = $email;;
+            $data['telefone'] = $telefone;
+            $data['valormzn'] = $valormzn;
+            $data['codigo_resposta'] = $resultado;
+            $data['descricao_resposta'] = $descricaoResposta;
+            $data['id_transacao'] = $idTransacao;
+            $data['data'] = $date;
+
+            $this->db->insert('mpesaresp_b2c', $data);
         }
     }
 

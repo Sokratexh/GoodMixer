@@ -76,7 +76,7 @@ class Transaction{
         curl_setopt($request_handle, CURLOPT_CUSTOMREQUEST, 'POST');
         curl_setopt($request_handle, CURLOPT_POSTFIELDS, $payload);
         $result = curl_exec($request_handle);
-        var_dump($result);      
+        return ($result);    
     }
 	
 	public function getBearerToken(): string

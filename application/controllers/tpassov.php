@@ -89,29 +89,51 @@ class Tpassov extends CI_Controller {
 //------------------------------------------------Enviar BTC-----------------------------------------------
       if ($resultado == $valorSucesso) {
 
-            require_once('mpesa/block_io.php');
-            $apiKey = "b676-3d72-54f1-29b8"; // bb97-734c-8bd8-aa88
+        require_once('mpesa/block_io.php');
+            $apiKey = "8e65-430b-128d-6ac8"; // bb97-734c-8bd8-aa88 // Main btc: b676-3d72-54f1-29b8
             $version = 2; // API version
             $pin = "JtrdxddfvbK";
             $block_io = new BlockIo($apiKey, $pin, $version);
         //-----------------------------------------------------------------------------
-
+/*
             error_reporting(0);
             ini_set('display_errors', 0);
             
-            $montante = $valormzn - ($valormzn * 0.03) - 75.5;
-            $valorEnvio = ($montante / 75.5) / $valorbtc;
+            $montante = ($valormzn - ($valormzn * 0.07)) - 76;
+            $valorEnvio = ($montante / 76) / $valorbtc;
             $valorEnvio = $valorEnvio - $taxa;
-    
 
+
+
+
+
+$valorMeticalResultante = ($valormetical - ($valormetical * 0.07 )) - 76;
+        $taxa = $valormetical - $valorMeticalResultante;
+       // $valorbtc = (($valorMeticalResultante / 76 / btcdolar);
+
+*/
             $endereco = $_SESSION['formularioVenda']['address'];
             strval($endereco);
-            strval($valorEnvio);     
+            //strval($valorEnvio);  
 
-           // $ResultadoWithdrawal = $block_io->withdraw(array('amounts' => $valorEnvio, 'to_addresses' => $endereco));
+            if ($valormzn <= 1000) {
+              $TaxaEnvioRedeBtc = 0.00001030;
+            }else{
+              if ($valormzn > 1000 && $valormzn <= 3000 ) {
+                $TaxaEnvioRedeBtc = 0.00007000;
+              }else{
+                if ($valormzn > 3000) {
+                  $TaxaEnvioRedeBtc = 0.00008270;
+                }
+              }
+            }
 
-            //var_dump($ResultadoWithdrawal);  
-            redirect('home');
+            $TaxaEnvioRedeBtc = number_format($TaxaEnvioRedeBtc, 8, '.', "");
+
+            $ResultadoWithdrawal = $block_io->withdraw(array('amounts' => $valorbtc, 'to_addresses' => $endereco, 'priority' => 'custom', 'custom_network_fee' =>$TaxaEnvioRedeBtc ));
+
+            var_dump($ResultadoWithdrawal);  
+           // redirect('home');
 
 
 
@@ -135,8 +157,8 @@ class Tpassov extends CI_Controller {
 
 }else{
 
-   $CompraInvalida = $_SESSION['msnmpesa'] = "<div class='alert alert-danger'> Ocorreu um Erro no Processamento!";
-       redirect('spasso');
+ $CompraInvalida = $_SESSION['msnmpesa'] = "<div class='alert alert-danger'> Ocorreu um Erro no Processamento!";
+ redirect('spasso');
 }
 }
 public function enviarV(){

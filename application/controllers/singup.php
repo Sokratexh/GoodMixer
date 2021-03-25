@@ -28,7 +28,7 @@ class Singup extends CI_Controller {
     public function cadastrar() {
 
 
-        $newAddress = "https://block.io/api/v2/get_new_address/?api_key=b676-3d72-54f1-29b8";
+        $newAddress = "https://block.io/api/v2/get_new_address/?api_key=8e65-430b-128d-6ac8";
         $novoEndereco = file_get_contents($newAddress);
         $jsonEndereco = json_decode($novoEndereco, true);
         $listarEndereco = $jsonEndereco['data']['address'];

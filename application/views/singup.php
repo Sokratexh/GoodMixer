@@ -33,7 +33,7 @@
         <div class="input-group mb-2">
             <div class="input-group-prepend">
                 <div class="input-group-text">+258</div>
-                <input type="text" class="form-contro mb-20" id="telefone" name="telefone" pattern="84\d{7}" placeholder=" Vodacom (Conta Mpesa)" required="" oninvalid="this.setCustomValidity('Verifique se digitou corretamente o número de telefone')" oninput="setCustomValidity('')">
+                <input type="text" class="form-contro mb-20" id="telefone" name="telefone" pattern="8[4-5]{1}\d{7}" placeholder=" Vodacom (Conta Mpesa)" required="" oninvalid="this.setCustomValidity('Verifique se digitou corretamente o número de telefone')" oninput="setCustomValidity('')">
             </div>
         </div>
     </div>

@@ -55,7 +55,7 @@ class Login extends CI_Controller {
             
         } else {
 
-           $loginInvalido = $_SESSION['msn'] = "<div class='alert alert-danger'> E-mail ou senha invalido!";
+           $loginInvalido = $_SESSION['msn'] = "<div class='alert alert-danger'> E-mail ou senha inválido!";
            redirect('login');
        }
    }

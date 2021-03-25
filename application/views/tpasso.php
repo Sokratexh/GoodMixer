@@ -14,8 +14,8 @@
                     $valorbtc = $_SESSION['formularioVenda']['valor'];
                     $email = $_SESSION['loginpasso']['email'];
                     ?>
-                    <div class="detalhes text-left">
-                        <p> <strong>Valor:</strong> <?php echo $valormzn; ?></p>
+                        <div class="detalhes text-left">
+                        <p> <strong>Valor:</strong> <?php echo $valormzn.".00"; ?></p>
                         <p> <strong>Btc:</strong> <?php echo $valorbtc; ?></p>
                         <p> <strong>Taxa:</strong> <?php echo "1$+3%"; ?></p>
                         <p> <strong>Email:</strong> <?php echo $email; ?></p>
