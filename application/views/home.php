@@ -117,7 +117,7 @@
                 <h6 class="text-uppercase font-weight-bold">Sobre</h6>
                 <hr class="teal accent-3 mb-4 mt-0 d-inline-block mx-auto" style="width: 60px;">
                 <p>
-                  <a class="grey" href="#!">Taxas</a>
+                  <a class="grey" href="taxas">Taxas</a>
                   <br>
                   <a class="grey" href="#!">GoodMixer</a>
                   <br>
@@ -207,13 +207,13 @@
             function calcB() {
               btc = document.getElementById("Bitcoin").value;
               mzn = "<?php echo $pricebtc ?>";
-              document.getElementById("Mzn").value = y = (btc*mzn*75).toFixed(2);
+              document.getElementById("Mzn").value = y = (btc*mzn*65).toFixed(2);
             }
 
             function calcM(exemplo) {
               mzn = document.getElementById("Mzn").value;
               btc = "<?php echo $pricebtc ?>";
-              document.getElementById("Bitcoin").value = x = ((mzn/75)/btc).toFixed(8);
+              document.getElementById("Bitcoin").value = x = ((mzn/65)/btc).toFixed(8);
             }
           </script>
         </body>

@@ -52,7 +52,7 @@ class Ppasso extends CI_Controller {
         $jsonEstado = json_decode($Estado, true);
         $EstadoEndereco = $jsonEstado['data']['is_valid'];
 
-        if ($EstadoEndereco == true) {
+         if ($EstadoEndereco == true) {
             redirect('tpasso');
         }else{
             $EnderecoInvalido = $_SESSION['msn'] = "<div class='alert alert-danger'> Endereço inválido!";

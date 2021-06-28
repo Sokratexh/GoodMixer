@@ -26,7 +26,7 @@
                         <a class="nav-link" href="transacoes">Transações<span class="sr-only">(current)</span></a>
                     </li>
                     <li class="nav-item active d-none d-lg-block">
-                        <a class="nav-link" href="">Perfil<span class="sr-only">(current)</span></a>
+                        <a class="nav-link" href="perfil">Perfil<span class="sr-only">(current)</span></a>
                     </li>
                     <li class="nav-item active d-none d-lg-block">
                         <a class="nav-link" href="<?php base_url();?>ppasso/logout">Sair<span class="sr-only">(current)</span></a>
