@@ -4,7 +4,7 @@
             <div class="col-md-12">
                 <div class="lead">Comprar (Mzn-Btc)<hr></div>
                 <div class="lead text-center mt-2 mb-2">
-                    <label><h5>Detalhes da transação</h5></label>
+                    <label>Detalhes da transação</label>
                 </div>    
                 <div class="card  card-columns mx-auto d-flex justify-content-center col-12" style="width: 33rem;">
                   <div class="card-body">
@@ -17,7 +17,7 @@
                         <div class="detalhes text-left">
                         <p> <strong>Valor:</strong> <?php echo $valormzn.".00"; ?></p>
                         <p> <strong>Btc:</strong> <?php echo $valorbtc; ?></p>
-                        <p> <strong>Taxa:</strong> <?php echo "1$+3%"; ?></p>
+                        <p> <strong>Taxa:</strong> <?php echo "0.40$+3%"; ?></p>
                         <p> <strong>Email:</strong> <?php echo $email; ?></p>
                         <p> <strong>Endereço:</strong> <?php echo $endereco; ?></p>
                     </div>

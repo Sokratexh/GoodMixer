@@ -43,10 +43,11 @@ class Ppasso extends CI_Controller {
         $valorbtc = $_SESSION['formularioVenda']['valor'];
         strval($address);
         strval($valorbtc);
+        redirect('tpasso');
 
 //--------------------Calculo da Taxa e envio------------------------------
 
-        $VerificarEndereco = "https://block.io/api/v2/is_valid_address/?api_key=8e65-430b-128d-6ac8&address=$address";
+       $VerificarEndereco = "https://block.io/api/v2/is_valid_address/?api_key=8631-dbe2-7b57-689f&address=$address";
 
         $Estado =  file_get_contents($VerificarEndereco);
         $jsonEstado = json_decode($Estado, true);
@@ -61,7 +62,7 @@ class Ppasso extends CI_Controller {
 
          /*
          if ($valormzn <= 1000) {
-            $TaxaEnvioRedeBtc = 0.00001030;
+            $TaxaEnvioRedeBtc = 0.00001050;
         }else{
             if ($valormzn > 1000 && $valormzn <= 3000 ) {
                 $TaxaEnvioRedeBtc = 0.00007000;

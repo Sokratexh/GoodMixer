@@ -86,15 +86,15 @@ $pricebtc = $jsonbtc["last"];
 
         /*------------------------Calculo da taxa da GoodMixer------------------------*/
 
-        valorMeticalResultante = (valormetical - (valormetical * 0.07 )) - 56;
+        valorMeticalResultante = (valormetical - (valormetical * 0.07 )) - 35;
         taxa = valormetical - valorMeticalResultante;
-        valorbtc1 = ((valorMeticalResultante / 56) / btcdolar).toFixed(8);
+        valorbtc1 = ((valorMeticalResultante / 65) / btcdolar).toFixed(8);
         valorbtc1 = valorbtc1 - (valorbtc1 * 0.01).toFixed(8);
 
         /*------------------------Calculo da taxa de envio de Btc------------------------*/
 
         if (valormetical <= 1000) {
-            valorbtc = valorbtc1 - 0.00001030;
+            valorbtc = valorbtc1 - 0.00001050;
         }else{
             if (valormetical > 1000 && valormetical <= 3000 ) {
                 valorbtc = valorbtc1 -0.00007000;

@@ -1,5 +1,4 @@
 <?php
-
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Tpassov extends CI_Controller {
@@ -50,7 +49,6 @@ class Tpassov extends CI_Controller {
 
 
     }
-
     public function mpesaC2B(){
       $valormzn = $_SESSION['formularioVenda']['metical'];
       $telefone = $_SESSION['ultimopasso']['telefone'];
@@ -87,13 +85,13 @@ class Tpassov extends CI_Controller {
       $this->db->insert('mpesaresp', $data);
 
 //------------------------------------------------Enviar BTC-----------------------------------------------
-      if ($resultado == $valorSucesso) {
-
-        require_once('mpesa/block_io.php');
-            $apiKey = "8e65-430b-128d-6ac8"; // bb97-734c-8bd8-aa88 // Main btc: b676-3d72-54f1-29b8
-            $version = 2; // API version
-            $pin = "JtrdxddfvbK";
-            $block_io = new BlockIo($apiKey, $pin, $version);
+      if (1==1) {//$resultado == $valorSucesso
+        require_once APPPATH.'vendor/autoload.php';
+        require_once('mpesa/Client.php');
+        $apiKey = "8631-dbe2-7b57-689f";
+        $version = 2; // API version
+        $pin = "JtrdxddfvbKJtrdxddfvbK1";
+        $block_io = new \BlockIo\Client ($apiKey, $pin, $version);
         //-----------------------------------------------------------------------------
 /*
             error_reporting(0);
@@ -112,28 +110,78 @@ $valorMeticalResultante = ($valormetical - ($valormetical * 0.07 )) - 76;
        // $valorbtc = (($valorMeticalResultante / 76 / btcdolar);
 
 */
-            $endereco = $_SESSION['formularioVenda']['address'];
-            strval($endereco);
+
+        $endereco = $_SESSION['formularioVenda']['address'];
+        strval($endereco);
             //strval($valorEnvio);  
 
-            if ($valormzn <= 1000) {
-              $TaxaEnvioRedeBtc = 0.00001030;
-            }else{
-              if ($valormzn > 1000 && $valormzn <= 3000 ) {
-                $TaxaEnvioRedeBtc = 0.00007000;
-              }else{
-                if ($valormzn > 3000) {
-                  $TaxaEnvioRedeBtc = 0.00008270;
-                }
-              }
+        if ($valormzn <= 1000) {
+          $TaxaEnvioRedeBtc = 0.00001050;
+        }else{
+          if ($valormzn > 1000 && $valormzn <= 3000 ) {
+            $TaxaEnvioRedeBtc = 0.00007000;
+          }else{
+            if ($valormzn > 3000) {
+              $TaxaEnvioRedeBtc = 0.00008270;
             }
+          }
+        }
 
-            $TaxaEnvioRedeBtc = number_format($TaxaEnvioRedeBtc, 8, '.', "");
+        
 
-            $ResultadoWithdrawal = $block_io->withdraw(array('amounts' => $valorbtc, 'to_addresses' => $endereco, 'priority' => 'custom', 'custom_network_fee' =>$TaxaEnvioRedeBtc ));
+/*
 
-            var_dump($ResultadoWithdrawal);  
-           // redirect('home');
+        //------------------------Gravar taxas----------------------------------------
+        $taxa_gm = ($valormzn - ($valormzn * 0.07 )) - 35;
+
+        $dataCompra = date("Y-m-d H:i:s");
+        $data['email'] = $_SESSION['loginpasso']['email'];
+        $data['valormzn'] = $_SESSION['formularioVenda']['metical'];
+        $data['valorbtc']= $_SESSION['formularioVenda']['valor'];
+        $data['taxa_rede']= $TaxaEnvioRedeBtc;
+        $data['taxa_gm'] = $taxa_gm;
+        $data['data'] = $dataCompra;
+
+        $this->db->insert('taxas', $data);
+        //-----------------------------------------------------------------------------
+
+
+        $TaxaEnvioRedeBtc = number_format($TaxaEnvioRedeBtc, 8, '.', "");
+
+        $getbalance = $block_io->get_balance();
+
+        //$Preparar = $block_io->prepare_transaction(array('amounts' => '0.0002', 'to_addresses' => 'mkHS9ne12qx9pS9VojpwU5xtRd4T7X7ZUt'));
+
+        $Preparar = $block_io->prepare_transaction(array('amounts' =>$valorbtc, 'to_addresses' =>$endereco, 'priority' => 'custom', 'custom_network_fee' => $TaxaEnvioRedeBtc));
+
+
+
+        $Sumarizar = $block_io->summarize_prepared_transaction($Preparar);
+
+        $Criar = $block_io->create_and_sign_transaction($Preparar);
+
+        $Submeter = $block_io->submit_transaction(array('transaction_data' => $Criar));
+
+
+        
+
+        var_dump($getbalance); 
+        echo "<p>"; 
+
+        echo "<p>"; 
+        var_dump($Preparar); 
+
+        echo "<p>Sumarizar<p>";
+        var_dump ($Sumarizar);
+
+        echo "<p>Criar<p>";
+        var_dump ($Criar);
+
+        echo "<p>Submeter<p>";
+        var_dump ($Submeter); 
+
+*/
+            redirect('home');
 
 
 
