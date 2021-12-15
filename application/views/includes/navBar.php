@@ -24,7 +24,7 @@
                         <a class="nav-link" href="ppasso">Comprar (Mzn-Btc)<span class="sr-only">(current)</span></a>
                     </li>
                     <li class="nav-item active">
-                        <a class="nav-link" href="ppassov">Vender(Btc-Mzn)</a>
+                        <a class="nav-link" href="tpassov">Vender (Btc-Mzn)</a>
                     </li>
                     <li class="nav-item active">
                         <a class="nav-link" href="login">Entrar<span class="sr-only">(current)</span></a>

@@ -41,7 +41,7 @@
 <div class="row justify-content-center">
     <div class="col-md-6">
         <hr>
-        <button type="submit" class="btn btn-info btn-block">Gravar alterações</button>
+        <button type="submit" class="btn btn-info btn-block" disabled>Gravar alterações</button>
         <hr>
     </div> 
 </div>
@@ -61,7 +61,7 @@
     <div class="container mt-2">
         <div class="col-md-12">
             <div class="text-center mb-1">
-                <a>GoodMixer 2020</a>
+                <a>GoodMixer 2021</a>
             </div>
         </div>
     </div>

@@ -20,7 +20,7 @@
                         <a class="nav-link" href="ppasso">Comprar (Mzn-Btc)<span class="sr-only">(current)</span></a>
                     </li>
                     <li class="nav-item active d-none d-lg-block">
-                        <a class="nav-link" href="ppassov">Vender(Btc-Mzn)</a>
+                        <a class="nav-link" href="tpassov">Vender (Btc-Mzn)</a>
                     </li>
                     <li class="nav-item active d-none d-lg-block">
                         <a class="nav-link" href="transacoes">Transações<span class="sr-only">(current)</span></a>

@@ -17,7 +17,7 @@
                         <div class="detalhes text-left">
                         <p> <strong>Valor:</strong> <?php echo $valormzn.".00"; ?></p>
                         <p> <strong>Btc:</strong> <?php echo $valorbtc; ?></p>
-                        <p> <strong>Taxa:</strong> <?php echo "0.40$+3%"; ?></p>
+                        <p> <strong>Taxa:</strong> <?php echo "0.20$+3%"; ?></p>
                         <p> <strong>Email:</strong> <?php echo $email; ?></p>
                         <p> <strong>Endereço:</strong> <?php echo $endereco; ?></p>
                     </div>
@@ -41,7 +41,7 @@
     <div class="container mt-2">
         <div class="col-md-12">
             <div class="text-center mb-1">
-                <a>GoodMixer 2020</a>
+                <a>GoodMixer 2021</a>
             </div>
         </div>
     </div>

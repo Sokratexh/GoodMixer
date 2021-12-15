@@ -13,7 +13,7 @@
                 <div class="row justify-content-center">
                     <div class="col-md-7 mb-3">
                         <hr> 
-                        <input class="range-slider__range" type="range" value="10" min="300" max="4000" step="10"  id="idMetical" name="metical" 
+                        <input class="range-slider__range" type="range" value="10" min="500" max="4000" step="10"  id="idMetical" name="metical" 
                         oninput="calcB()"  onChange="calcB(), printValue('metical')">
                         <hr>
                     </div>
@@ -40,9 +40,9 @@
         <?php 
         error_reporting(0);
         ini_set('display_errors', 0);
-        $loginInvalido = $_SESSION['msn'];
-        strval($loginInvalido);
-        echo $loginInvalido;
+        $EnderecoInvalido = $_SESSION['msnEnd'];
+        strval($EnderecoInvalido);
+        echo $EnderecoInvalido;
         ?>
       </div>
         </div>
@@ -54,7 +54,7 @@
     <div class="container mt-2">
         <div class="col-md-12">
             <div class="text-center mb-1">
-                <a>GoodMixer 2020</a>
+                <a>GoodMixer 2021</a>
             </div>
         </div>
     </div>
@@ -86,36 +86,21 @@ $pricebtc = $jsonbtc["last"];
 
         /*------------------------Calculo da taxa da GoodMixer------------------------*/
 
-        valorMeticalResultante = (valormetical - (valormetical * 0.07 )) - 35;
+        valorMeticalResultante = (valormetical - (valormetical * 0.05 )) - 35;
         taxa = valormetical - valorMeticalResultante;
         valorbtc1 = ((valorMeticalResultante / 65) / btcdolar).toFixed(8);
-        valorbtc1 = valorbtc1 - (valorbtc1 * 0.01).toFixed(8);
+        //valorbtc1 = valorbtc1 - (valorbtc1 * 0.01).toFixed(8);
+        valorbtc1 = valorbtc1 - 0.0001;
 
         /*------------------------Calculo da taxa de envio de Btc------------------------*/
 
-        if (valormetical <= 1000) {
-            valorbtc = valorbtc1 - 0.00001050;
-        }else{
-            if (valormetical > 1000 && valormetical <= 3000 ) {
-                valorbtc = valorbtc1 -0.00007000;
-            }else{
-                if (valormetical > 3000) {
-                    valorbtc = (valorbtc1 - 0.00008270);
-                }
-            }
-        }
-
-        valorbtc = valorbtc.toFixed(8);
+        valorbtc = valorbtc1.toFixed(8);
 
 
         /*------------------------Resultado final------------------------------------*/
         document.getElementById("valorbtc").value = valorbtc;
     }
-/*    function calcM() {
-     mzn = document.getElementById("valorbtc").value;
-     btc="<?php echo $pricebtc ?>";
-     document.getElementById("IdMetical").value = x = (0).toFixed(8);
- }*/
+
 </script>
 </body>
 </html>

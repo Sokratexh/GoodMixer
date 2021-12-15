@@ -78,7 +78,7 @@
             transacionar diretamente, entre pares (peer-to-peer), sem um intermediário para gerir a troca de fundos. Sendo um ativo digital, o bitcoin, é usado como outros ativos em troca de bens e serviços.
             Ao contrário das moedas e ativos tradicionais, o bitcoin é facilmente transportável, divisível e irreversível.
             <br>O Bitcoin aumenta a eficiência do sistema e permite a prestação de serviços financeiros a um custo drasticamente menor, dando aos utilizadores mais poder e liberdade.</p>
-            <footer class="blockquote-footer">Blockchain.info</footer>
+            <footer class="blockquote-footer">Blockchain.com</footer>
             <div class="mt-3  d-none d-lg-block">
               <img src="<?php base_url(); ?>img/steve-johnson-uKDKLM4Vhh0-unsplash.jpg"  width="500px" height="285px" class="rounded" alt="SocialCut">
             </div>
@@ -136,16 +136,17 @@
                     <br>
                     <a class="grey" href="#!">Telegram</a>
                     <br>
-                    <a class="grey" href="#!">Reddit</a>
+                    <a class="grey" href="https://www.reddit.com/user/Good2021Mix/">Reddit</a>
                     <br>
                   </div>
                   <div class="p-2 d-none d-lg-block">
                     <h6 class="text-uppercase font-weight-bold ">Contacto</h6>
                     <hr class="teal accent-3 mb-4 mt-0 d-inline-block mx-auto" style="width: 60px;">
                     <p>
-                      <a class="grey"></i>Good@mixer.com</a></p>
-                      <p>
-                        <a class="grey"></i>Maputo, Mocambique</a></p>
+                      <a class="grey"></i>Goodmixer@mail.com</a>
+                      <br>
+                        <a class="grey"></i>Maputo, Moçambique</a></p>
+                        <img src="<?php base_url(); ?>img/unnamed.png" class="rounded">
                       </div>
                     </div>
                   </div>
