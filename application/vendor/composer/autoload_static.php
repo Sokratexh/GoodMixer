@@ -4,9 +4,10 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit256e4c4545ed4986b756c8055853455e
+class ComposerStaticInit3209810985863349dd9a97dbffd90cdb
 {
     public static $files = array (
+        '0e6d7bf4a5811bfa5cf40c5ccd6fae6a' => __DIR__ . '/..' . '/symfony/polyfill-mbstring/bootstrap.php',
         'a626201e4406003b96eee958a069f504' => __DIR__ . '/..' . '/bitwasp/bech32/src/bech32.php',
         '7cfce27594bbc1dd0dbf7e3eb5cd4911' => __DIR__ . '/..' . '/bitwasp/bitcoin/src/Script/functions.php',
     );
@@ -16,6 +17,24 @@ class ComposerStaticInit256e4c4545ed4986b756c8055853455e
         array (
             'lastguest\\' => 10,
         ),
+        'k' => 
+        array (
+            'kornrunner\\' => 11,
+        ),
+        'W' => 
+        array (
+            'Web3p\\RLP\\' => 10,
+            'Web3p\\EthereumUtil\\' => 19,
+            'Web3p\\EthereumTx\\' => 17,
+        ),
+        'T' => 
+        array (
+            'Tatum\\' => 6,
+        ),
+        'S' => 
+        array (
+            'Symfony\\Polyfill\\Mbstring\\' => 26,
+        ),
         'M' => 
         array (
             'Mdanter\\Ecc\\' => 12,
@@ -24,16 +43,24 @@ class ComposerStaticInit256e4c4545ed4986b756c8055853455e
         array (
             'FG\\' => 3,
         ),
+        'E' => 
+        array (
+            'Elliptic\\' => 9,
+        ),
         'C' => 
         array (
             'Composer\\Semver\\' => 16,
+            'CashAddr\\' => 9,
         ),
         'B' => 
         array (
+            'Btccom\\BitcoinCash\\' => 19,
             'BitWasp\\Buffertools\\' => 20,
             'BitWasp\\Bitcoin\\' => 16,
             'BitWasp\\Bech32\\' => 15,
-            'Batah\\Testec\\' => 13,
+            'Bezhanov\\Ethereum\\' => 18,
+            'BN\\' => 3,
+            'BI\\' => 3,
         ),
     );
 
@@ -41,6 +68,30 @@ class ComposerStaticInit256e4c4545ed4986b756c8055853455e
         'lastguest\\' => 
         array (
             0 => __DIR__ . '/..' . '/lastguest/murmurhash/src/lastguest',
+        ),
+        'kornrunner\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/kornrunner/keccak/src',
+        ),
+        'Web3p\\RLP\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/web3p/rlp/src',
+        ),
+        'Web3p\\EthereumUtil\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/web3p/ethereum-util/src',
+        ),
+        'Web3p\\EthereumTx\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/web3p/ethereum-tx/src',
+        ),
+        'Tatum\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/tatumio/tatum-php/src',
+        ),
+        'Symfony\\Polyfill\\Mbstring\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/symfony/polyfill-mbstring',
         ),
         'Mdanter\\Ecc\\' => 
         array (
@@ -50,9 +101,21 @@ class ComposerStaticInit256e4c4545ed4986b756c8055853455e
         array (
             0 => __DIR__ . '/..' . '/fgrosse/phpasn1/lib',
         ),
+        'Elliptic\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/simplito/elliptic-php/lib',
+        ),
         'Composer\\Semver\\' => 
         array (
             0 => __DIR__ . '/..' . '/composer/semver/src',
+        ),
+        'CashAddr\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/btccom/cashaddress/src',
+        ),
+        'Btccom\\BitcoinCash\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/btccom/bitwasp-bitcoin-bch-addon/src',
         ),
         'BitWasp\\Buffertools\\' => 
         array (
@@ -66,9 +129,17 @@ class ComposerStaticInit256e4c4545ed4986b756c8055853455e
         array (
             0 => __DIR__ . '/..' . '/bitwasp/bech32/src',
         ),
-        'Batah\\Testec\\' => 
+        'Bezhanov\\Ethereum\\' => 
         array (
-            0 => __DIR__ . '/../..' . '/src',
+            0 => __DIR__ . '/..' . '/mbezhanov/ethereum-converter/src',
+        ),
+        'BN\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/simplito/bn-php/lib',
+        ),
+        'BI\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/simplito/bigint-wrapper-php/lib',
         ),
     );
 
@@ -84,15 +155,16 @@ class ComposerStaticInit256e4c4545ed4986b756c8055853455e
 
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'Tatum\\Tatum' => __DIR__ . '/..' . '/tatumio/tatum-php/src/Tatum.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit256e4c4545ed4986b756c8055853455e::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit256e4c4545ed4986b756c8055853455e::$prefixDirsPsr4;
-            $loader->prefixesPsr0 = ComposerStaticInit256e4c4545ed4986b756c8055853455e::$prefixesPsr0;
-            $loader->classMap = ComposerStaticInit256e4c4545ed4986b756c8055853455e::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit3209810985863349dd9a97dbffd90cdb::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit3209810985863349dd9a97dbffd90cdb::$prefixDirsPsr4;
+            $loader->prefixesPsr0 = ComposerStaticInit3209810985863349dd9a97dbffd90cdb::$prefixesPsr0;
+            $loader->classMap = ComposerStaticInit3209810985863349dd9a97dbffd90cdb::$classMap;
 
         }, null, ClassLoader::class);
     }

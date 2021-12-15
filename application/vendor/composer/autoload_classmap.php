@@ -7,4 +7,5 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
+    'Tatum\\Tatum' => $vendorDir . '/tatumio/tatum-php/src/Tatum.php',
 );

@@ -45,10 +45,9 @@ class Tpassov extends CI_Controller {
 
       $this->db->insert('ultimocadcompra', $data);
       $this->mpesaC2B();
-      //$this->enviarC();
-
-
+      
     }
+
     public function mpesaC2B(){
       $valormzn = $_SESSION['formularioVenda']['metical'];
       $telefone = $_SESSION['ultimopasso']['telefone'];
@@ -60,16 +59,12 @@ class Tpassov extends CI_Controller {
       $MpesaTest = new Transaction();
       $Rsl = $MpesaTest->c2b($valormzn, '258'.$stelefone,'T12344C', '11114');
 
-      $response_data = json_decode($Rsl);
-      print_r($response_data);
-      $user_data = $response_data->output_ThirdPartyReference;
-
-
       $stdInstance = json_decode($Rsl);
       echo "<p>Resultado: ". $stdInstance->output_ResponseCode . PHP_EOL;
       $idTransacao = $stdInstance->output_TransactionID;
       $descricaoResposta = $stdInstance->output_ResponseDesc;
       $resultado = $stdInstance->output_ResponseCode;
+
       $valorSucesso = "INS-0";
 
 //------------------------------------------Gravar Resposta Mpesa------------------------------------------
@@ -85,38 +80,18 @@ class Tpassov extends CI_Controller {
       $this->db->insert('mpesaresp', $data);
 
 //------------------------------------------------Enviar BTC-----------------------------------------------
-      if (1==1) {//$resultado == $valorSucesso
-        require_once APPPATH.'vendor/autoload.php';
-        require_once('mpesa/Client.php');
-        $apiKey = "8631-dbe2-7b57-689f";
-        $version = 2; // API version
-        $pin = "JtrdxddfvbKJtrdxddfvbK1";
-        $block_io = new \BlockIo\Client ($apiKey, $pin, $version);
-        //-----------------------------------------------------------------------------
-/*
-            error_reporting(0);
-            ini_set('display_errors', 0);
-            
-            $montante = ($valormzn - ($valormzn * 0.07)) - 76;
-            $valorEnvio = ($montante / 76) / $valorbtc;
-            $valorEnvio = $valorEnvio - $taxa;
+      if ($resultado == $valorSucesso) {
+//-----------------------------------------------------------------------------
 
-
-
-
-
-$valorMeticalResultante = ($valormetical - ($valormetical * 0.07 )) - 76;
-        $taxa = $valormetical - $valorMeticalResultante;
-       // $valorbtc = (($valorMeticalResultante / 76 / btcdolar);
-
-*/
+        error_reporting(0);
+        ini_set('display_errors', 0);
 
         $endereco = $_SESSION['formularioVenda']['address'];
-        strval($endereco);
-            //strval($valorEnvio);  
+        strval($endereco); 
 
+/*
         if ($valormzn <= 1000) {
-          $TaxaEnvioRedeBtc = 0.00001050;
+          $TaxaEnvioRedeBtc = 0.0000105;
         }else{
           if ($valormzn > 1000 && $valormzn <= 3000 ) {
             $TaxaEnvioRedeBtc = 0.00007000;
@@ -126,98 +101,83 @@ $valorMeticalResultante = ($valormetical - ($valormetical * 0.07 )) - 76;
             }
           }
         }
+*/
+        require_once APPPATH.'vendor/tatumio/tatum-php/src/Tatum.php';
+        $Tatum = new Tatum\Tatum();
 
-        
+        $body = array(
+          '', 
+          array(
+            'privateKeys' => array(
+              'cVGFsdmB6ybzTLVc91v4khbez5BH3GEZrHRWJB87B8kbbbZrcE6Y', 
+            ), 
+            'addresses' => array(
+              'muGQ9HP6rctDrfXqc5ecBctxWLhCQUXEPj',
+            ),
+          ),
 
-/*
+          array(
+            'fee' => 0.0001,
+            'addresses' => array(
+              array('address' => $endereco, 'value' => $valorbtc),
+            )
+          )
+        );
+
+        echo "<textarea>".$Tatum->prepareSignedBitcoinTransaction($body)."</textarea>";
+        echo $Tatum->sendBitcoinTransaction($body);
+
+
+
+
 
         //------------------------Gravar taxas----------------------------------------
-        $taxa_gm = ($valormzn - ($valormzn * 0.07 )) - 35;
+        $lpercentagem = floatval(0.36);
+        $lfixo = intval(35);
+
+        $valormzn = $_SESSION['formularioVenda']['metical'];
+        $taxa_gm = ($valormzn - ($valormzn * $lpercentagem )) - $lfixo;
+        $taxa_gm = $valormzn - $taxa_gm;
 
         $dataCompra = date("Y-m-d H:i:s");
         $data['email'] = $_SESSION['loginpasso']['email'];
-        $data['valormzn'] = $_SESSION['formularioVenda']['metical'];
-        $data['valorbtc']= $_SESSION['formularioVenda']['valor'];
-        $data['taxa_rede']= $TaxaEnvioRedeBtc;
+        $data['valormzn'] = $valormzn;
+        $data['valorbtc'] = $_SESSION['formularioVenda']['valor'];
+        $data['taxa_rede'] = floatval(0.0001);
         $data['taxa_gm'] = $taxa_gm;
         $data['data'] = $dataCompra;
 
         $this->db->insert('taxas', $data);
         //-----------------------------------------------------------------------------
 
+        redirect('transacoes');
 
-        $TaxaEnvioRedeBtc = number_format($TaxaEnvioRedeBtc, 8, '.', "");
+      }else{
+        $reverter = $MpesaTest->reversal($valormzn, $idTransacao,'T12344C', '11114');
+        $CompraInvalida = $_SESSION['msnmpesa'] = "<div class='alert alert-danger'> Ocorreu um Erro no Processamento!";
+        redirect('spasso');
+      }
+    }
 
-        $getbalance = $block_io->get_balance();
+    public function xtaxas(){
+      $lpercentagem = floatval(0.36);
+      $lfixo = intval(35);
+      $TaxaEnvioRedeBtc = floatval(0.0001);
 
-        //$Preparar = $block_io->prepare_transaction(array('amounts' => '0.0002', 'to_addresses' => 'mkHS9ne12qx9pS9VojpwU5xtRd4T7X7ZUt'));
+      $valormzn = $_SESSION['formularioVenda']['metical'];
+      $taxa_gm = ($valormzn - ($valormzn * $lpercentagem )) - $lfixo;
+      $taxa_gm = $valormzn - $taxa_gm;
 
-        $Preparar = $block_io->prepare_transaction(array('amounts' =>$valorbtc, 'to_addresses' =>$endereco, 'priority' => 'custom', 'custom_network_fee' => $TaxaEnvioRedeBtc));
+      $dataCompra = date("Y-m-d H:i:s");
+      $data['email'] = $_SESSION['loginpasso']['email'];
+      $data['valormzn'] = $valormzn;
+      $data['valorbtc']= $_SESSION['formularioVenda']['valor'];
+      $data['taxa_rede']= $TaxaEnvioRedeBtc;
+      $data['taxa_gm'] = $taxa_gm;
+      $data['data'] = $dataCompra;
 
-
-
-        $Sumarizar = $block_io->summarize_prepared_transaction($Preparar);
-
-        $Criar = $block_io->create_and_sign_transaction($Preparar);
-
-        $Submeter = $block_io->submit_transaction(array('transaction_data' => $Criar));
-
-
-        
-
-        var_dump($getbalance); 
-        echo "<p>"; 
-
-        echo "<p>"; 
-        var_dump($Preparar); 
-
-        echo "<p>Sumarizar<p>";
-        var_dump ($Sumarizar);
-
-        echo "<p>Criar<p>";
-        var_dump ($Criar);
-
-        echo "<p>Submeter<p>";
-        var_dump ($Submeter); 
-
-*/
-            redirect('home');
+      $this->db->insert('taxas', $data);
+    }
 
 
-
-
-
- /*
-
-
-
-  $notification = $block_io->create_notification(array('type' => 'address', 'address' => '2N134SdCx4N3ptckmN8UikwwaQYobmo8ERf', 'url' => 'http://gmixertest-env.eba-bynuwdm4.us-east-2.elasticbeanstalk.com'));
-
-  $listaNoitificacoes = $block_io->list_notifications();
-  echo "Notificaoes de Balanco:";
-  var_dump ($notification);
-  echo "<p>";
-  echo "Lista de Notificaoes:";
-  var_dump($listaNoitificacoes);
-
-
-   */     
-
-}else{
-
- $CompraInvalida = $_SESSION['msnmpesa'] = "<div class='alert alert-danger'> Ocorreu um Erro no Processamento!";
- redirect('spasso');
-}
-}
-public function enviarV(){
-
-
- return redirect('home');
-}
-
-public function enviarC(){
-
- return redirect('home');
-}
-
-}
+  }

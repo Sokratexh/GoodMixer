@@ -7,11 +7,22 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'lastguest\\' => array($vendorDir . '/lastguest/murmurhash/src/lastguest'),
+    'kornrunner\\' => array($vendorDir . '/kornrunner/keccak/src'),
+    'Web3p\\RLP\\' => array($vendorDir . '/web3p/rlp/src'),
+    'Web3p\\EthereumUtil\\' => array($vendorDir . '/web3p/ethereum-util/src'),
+    'Web3p\\EthereumTx\\' => array($vendorDir . '/web3p/ethereum-tx/src'),
+    'Tatum\\' => array($vendorDir . '/tatumio/tatum-php/src'),
+    'Symfony\\Polyfill\\Mbstring\\' => array($vendorDir . '/symfony/polyfill-mbstring'),
     'Mdanter\\Ecc\\' => array($vendorDir . '/mdanter/ecc/src'),
     'FG\\' => array($vendorDir . '/fgrosse/phpasn1/lib'),
+    'Elliptic\\' => array($vendorDir . '/simplito/elliptic-php/lib'),
     'Composer\\Semver\\' => array($vendorDir . '/composer/semver/src'),
+    'CashAddr\\' => array($vendorDir . '/btccom/cashaddress/src'),
+    'Btccom\\BitcoinCash\\' => array($vendorDir . '/btccom/bitwasp-bitcoin-bch-addon/src'),
     'BitWasp\\Buffertools\\' => array($vendorDir . '/bitwasp/buffertools/src/Buffertools'),
     'BitWasp\\Bitcoin\\' => array($vendorDir . '/bitwasp/bitcoin/src'),
     'BitWasp\\Bech32\\' => array($vendorDir . '/bitwasp/bech32/src'),
-    'Batah\\Testec\\' => array($baseDir . '/src'),
+    'Bezhanov\\Ethereum\\' => array($vendorDir . '/mbezhanov/ethereum-converter/src'),
+    'BN\\' => array($vendorDir . '/simplito/bn-php/lib'),
+    'BI\\' => array($vendorDir . '/simplito/bigint-wrapper-php/lib'),
 );

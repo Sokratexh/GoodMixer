@@ -41,61 +41,53 @@ class Ppasso extends CI_Controller {
         $address = $_SESSION['formularioVenda']['address'];
         $valormzn = $_SESSION['formularioVenda']['metical'];
         $valorbtc = $_SESSION['formularioVenda']['valor'];
-        strval($address);
+        $address = strval($address);
         strval($valorbtc);
-        redirect('tpasso');
+        //redirect('tpasso');
 
 //--------------------Calculo da Taxa e envio------------------------------
+        //require_once APPPATH.'vendor/autoload.php';
+        //require_once('mpesa/Client.php');
 
-       $VerificarEndereco = "https://block.io/api/v2/is_valid_address/?api_key=8631-dbe2-7b57-689f&address=$address";
+        $curl = curl_init();
 
-        $Estado =  file_get_contents($VerificarEndereco);
-        $jsonEstado = json_decode($Estado, true);
-        $EstadoEndereco = $jsonEstado['data']['is_valid'];
+        curl_setopt_array($curl, [
+          CURLOPT_URL => "https://api-eu1.tatum.io/v3/security/address/$address",
+          CURLOPT_RETURNTRANSFER => true,
+          CURLOPT_ENCODING => "",
+          CURLOPT_MAXREDIRS => 10,
+          CURLOPT_TIMEOUT => 30,
+          CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+          CURLOPT_CUSTOMREQUEST => "GET",
+          CURLOPT_HTTPHEADER => [
+            "x-api-key: 1539f184-7e96-4af6-990a-6904abcd18b2"
+        ],
+    ]);
 
-         if ($EstadoEndereco == true) {
-            redirect('tpasso');
-        }else{
-            $EnderecoInvalido = $_SESSION['msn'] = "<div class='alert alert-danger'> Endereço inválido!";
-           redirect('ppasso');
-       }
+        $response = curl_exec($curl);
+        $err = curl_error($curl);
 
-         /*
-         if ($valormzn <= 1000) {
-            $TaxaEnvioRedeBtc = 0.00001050;
-        }else{
-            if ($valormzn > 1000 && $valormzn <= 3000 ) {
-                $TaxaEnvioRedeBtc = 0.00007000;
-            }else{
-                if ($valormzn > 3000) {
-                    $TaxaEnvioRedeBtc = 0.00008270;
-                }
-            }
-        }
+        curl_close($curl);
 
-        $TaxaEnvioRedeBtc = number_format($TaxaEnvioRedeBtc, 8, '.', "");
-        */
-        
-        /*  require_once('mpesa/block_io.php');
-            $apiKey = "8e65-430b-128d-6ac8"; // bb97-734c-8bd8-aa88 // Main btc: b676-3d72-54f1-29b8
-            $version = 2; // API version
-            $pin = "JtrdxddfvbK";
-            $block_io = new BlockIo($apiKey, $pin, $version);
-
-            $custom_fee = "https://block.io/api/v2/get_network_fee_estimate/?api_key=$apiKey&amounts=$valorbtc&to_addresses=$address&priority=custom&custom_network_fee=$TaxaEnvioRedeBtc";
-          
-         
-            $TaxaRede = file_get_contents($custom_fee);
-            $jsonTaxaRede = json_decode($TaxaRede, true);
-            $MostrarTaxaRede = $jsonTaxaRede['data']['estimated_network_fee'];
-        */
-
-           // redirect('tpasso');
-        }
-
-        public function logout() {
-            $this->session->sess_destroy();
-            redirect('home');
-        }
-
+        $EstadoEndereco = json_decode($response, true);
+        $status = $EstadoEndereco['status'];
+        $status = strval($status);
+      
+      if ($status == "valid") {
+        redirect('tpasso');
+    }else{
+        $EnderecoInvalido = $_SESSION['msnEnd'] = "<div class='alert alert-danger'> Endereço inválido!";
+        redirect('ppasso');
     }
+    
+    if ($err) {
+          echo "cURL Error #:" . $err;
+        } 
+}
+
+public function logout() {
+   $this->session->sess_destroy();
+   redirect('home');
+}
+
+}

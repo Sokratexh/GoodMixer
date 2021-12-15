@@ -36,28 +36,31 @@ class Login extends CI_Controller {
     public function logar() {
         $email = $this->input->post('email');
         $password = $this->input->post('password');
-        $_SESSION['email'];
+      //  $_SESSION['email'];
 
-        $this->db->where('email', $email);
-        $this->db->where('password', $password);
-        $data['cadusuario'] = $this->db->get('cadusuario')->result();
-        $_SESSION['loginpasso'] = $_POST;
-        
+       // $query = $this->db->query('SELECT email FROM cadusuario LIMIT 1');
+        $query = $this->db->get_where('cadusuario ', array('email' => $email));
+        $row = $query->row_array();
 
+        echo $row['password'];
+        echo "<hr>";
+        var_dump($row);
+        echo "<hr>";
 
-        if (count($data['cadusuario']) == 1) {
-            $dados['email'] = $data['cadusuario'][0]->nome;
-            $dados['password'] = $data['cadusuario'][0]->IdCadastro;
+        if ($email && password_verify($password, $row['password'])){
+            echo "Valid ID!";
+            echo "<hr>";
+            $_SESSION['loginpasso'] = $_POST;
+            $dados['nome'] = $row['nome'];
+            $dados['id'] = $row['id'][0];
             $dados['logado'] = true;
             $this->session->set_userdata($dados);
             redirect('ppasso');
-
-            
         } else {
+             $loginInvalido = $_SESSION['msn'] = "<div class='alert alert-danger'> E-mail ou senha inválido!";
+             redirect('login');;
+        }
 
-           $loginInvalido = $_SESSION['msn'] = "<div class='alert alert-danger'> E-mail ou senha inválido!";
-           redirect('login');
-       }
-   }
+ }
 
 }

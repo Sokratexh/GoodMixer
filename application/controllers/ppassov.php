@@ -34,7 +34,7 @@ class Ppassov extends CI_Controller {
 
     public function gravarVar() {
 
-         redirect('tpassov');
+         redirect('transacoes');
         
     }
 

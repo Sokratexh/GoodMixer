@@ -1,17 +1,6 @@
-{
-    "name": "batah/testec",
-    "autoload": {
-        "psr-4": {
-            "Batah\\Testec\\": "src/"
-        }
-    },
-    "authors": [
-        {
-            "name": "good mixer",
-            "email": "good@mixer.com"
-        }
-    ],
-    "require": {
-        "bitwasp/bitcoin": "^1.0"
-    }
+ {
+     "require": {
+         "tatumio/tatum-php": "dev-master"
+      },
+     "minimum-stability": "dev"
 }

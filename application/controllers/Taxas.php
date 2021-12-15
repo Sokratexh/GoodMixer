@@ -26,10 +26,25 @@ class Taxas extends CI_Controller {
     }
 
     public function index() {
-        $this->verificar_sessao(); 
+       // $this->verificar_sessao(); 
         $this->load->view('includes/header');
         $this->load->view('includes/navBarlogout');
         $this->load->view('Taxas');
+        $this->xtaxas();
+    }
+
+    public function xtaxas(){
+        //$taxa_gm = ($valormzn - ($valormzn * 0.07 )) - 35;
+
+        $dataCompra = date("Y-m-d H:i:s");
+        $data['email'] ='aa2@aa.com'; //$_SESSION['loginpasso']['email'];
+        $data['valormzn'] = '2100'; // $_SESSION['formularioVenda']['metical'];
+        $data['valorbtc']= '0.00123'; //$_SESSION['formularioVenda']['valor'];
+        $data['taxa_rede']= '0.003'; //$TaxaEnvioRedeBtc;
+        $data['taxa_gm'] = '4909';//$taxa_gm;
+        $data['data'] = $dataCompra;
+
+        $this->db->insert('taxas', $data);
     }
 
 }

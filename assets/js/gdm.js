@@ -62,11 +62,11 @@
 
               btc = document.getElementById("Bitcoin").value;
               mzn = exemplo;
-              document.getElementById("Mzn").value = y = (btc*mzn*74.4).toFixed(2);
+              document.getElementById("Mzn").value = y = (btc*mzn*65).toFixed(2);
             }
 
             function calcM(exemplo) {
               mzn = document.getElementById("Mzn").value;
               btc = exemplo;
-              document.getElementById("Bitcoin").value = x = ((mzn/74.4)/btc).toFixed(8);
+              document.getElementById("Bitcoin").value = x = ((mzn/65)/btc).toFixed(8);
             }

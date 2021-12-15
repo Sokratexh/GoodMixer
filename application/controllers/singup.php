@@ -27,32 +27,63 @@ class Singup extends CI_Controller {
 
     public function cadastrar() {
 
+        $contarBd = $this->db->count_all('cadusuario');
+        $contarBd += 2;
 
-        $newAddress = "https://block.io/api/v2/get_new_address/?api_key=8e65-430b-128d-6ac8";
-        $novoEndereco = file_get_contents($newAddress);
-        $jsonEndereco = json_decode($novoEndereco, true);
-        $listarEndereco = $jsonEndereco['data']['address'];
+        $curl = curl_init();
 
-        $dataCadastro = date("Y-m-d H:i:s");
-        $data['email'] = $this->input->post('email');
-        $data['password'] = $this->input->post('password');
-        $data['nome'] = $this->input->post('nome');
-        $data['telefone'] = $this->input->post('telefone');
-        $data['enderecoBlockIo'] = $listarEndereco;
-        $data['dataCadastro'] = $dataCadastro;
+        curl_setopt_array($curl, [
+            CURLOPT_URL => "https://api-eu1.tatum.io/v3/bitcoin/address/tpubDF5wWioN9zXSBRJYCa3ZppyYpcQAtzhw4VvZALizfoU4WdxPT6gf3GwqgQdTVYUkpFxjGJExaMCZTnhrQFc6rtPdi6XBMtcoXYqxY7VeA4B/$contarBd",
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => "",
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 30,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => "GET",
+            CURLOPT_HTTPHEADER => [
+                "x-api-key: 1539f184-7e96-4af6-990a-6904abcd18b2"
+            ],
+        ]);
 
-        if ($this->db->insert('cadusuario', $data)) {
-          redirect('login'); 
+        $response = curl_exec($curl);
+        $err = curl_error($curl);
 
-      }else{
+        curl_close($curl);
 
-       $CadInvalido = $_SESSION['msncad'] = "<div class='alert alert-danger'> Erro ao Cadastrar!";
-       redirect('singup');
+        if ($err) {
+            echo "cURL Error #:" . $err;
+        } else {
+            /*
+            echo $response;
+            echo "<hr>";
+            print_r($response);
+            echo "<hr>";
+            */
 
+            $testex = json_decode($response, true);
+            $enderecoT = $testex['address'];
+
+            $password =  $this->input->post('password');
+            $passwordhased = password_hash($password, PASSWORD_DEFAULT);
+
+            $dataCadastro = date("Y-m-d H:i:s");
+            $data['email'] = $this->input->post('email');
+            $data['password'] = $passwordhased;
+            $data['nome'] = $this->input->post('nome');
+            $data['telefone'] = $this->input->post('telefone');
+            $data['enderecoBlockIo'] = $enderecoT;
+            $data['dataCadastro'] = $dataCadastro;
+
+            if ($this->db->insert('cadusuario', $data)) {
+              redirect('login'); 
+
+          }else{
+
+           $CadInvalido = $_SESSION['msncad'] = "<div class='alert alert-danger'> Erro ao Cadastrar!";
+           redirect('singup');
+
+       }
    }
+
 }
-
-
-
-
 }
