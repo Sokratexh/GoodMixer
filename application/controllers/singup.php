@@ -27,23 +27,23 @@ class Singup extends CI_Controller {
 
     public function cadastrar() {
 
-        $contarBd = $this->db->count_all('cadusuario');
-        $contarBd += 2;
+        //$contarBd = $this->db->count_all('cadusuario');
+        //$contarBd += 2;
 
         $curl = curl_init();
 
         curl_setopt_array($curl, [
-            CURLOPT_URL => "https://api-eu1.tatum.io/v3/bitcoin/address/tpubDF5wWioN9zXSBRJYCa3ZppyYpcQAtzhw4VvZALizfoU4WdxPT6gf3GwqgQdTVYUkpFxjGJExaMCZTnhrQFc6rtPdi6XBMtcoXYqxY7VeA4B/$contarBd",
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_ENCODING => "",
-            CURLOPT_MAXREDIRS => 10,
-            CURLOPT_TIMEOUT => 30,
-            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => "GET",
-            CURLOPT_HTTPHEADER => [
-                "x-api-key: 1539f184-7e96-4af6-990a-6904abcd18b2"
-            ],
-        ]);
+          CURLOPT_URL => "https://api-eu1.tatum.io/v3/offchain/account/61c187468fab9b623277c578/address?",
+          CURLOPT_RETURNTRANSFER => true,
+          CURLOPT_ENCODING => "",
+          CURLOPT_MAXREDIRS => 10,
+          CURLOPT_TIMEOUT => 30,
+          CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+          CURLOPT_CUSTOMREQUEST => "POST",
+          CURLOPT_HTTPHEADER => [
+            "x-api-key: 276342f0-363d-457a-97a2-a5d53ce61823"
+        ],
+    ]);
 
         $response = curl_exec($curl);
         $err = curl_error($curl);
@@ -51,15 +51,21 @@ class Singup extends CI_Controller {
         curl_close($curl);
 
         if ($err) {
-            echo "cURL Error #:" . $err;
-        } else {
+          echo "cURL Error #:" . $err;
+      } else {
             /*
             echo $response;
             echo "<hr>";
             print_r($response);
             echo "<hr>";
-            */
+           */
 
+            $tel = $this->input->post('telefone');
+            $isValid = preg_match('/^((84|85)\d{7})$/', $tel);
+            if ($isValid) {
+                $telefone = $tel;
+            }
+ 
             $testex = json_decode($response, true);
             $enderecoT = $testex['address'];
 
@@ -70,7 +76,7 @@ class Singup extends CI_Controller {
             $data['email'] = $this->input->post('email');
             $data['password'] = $passwordhased;
             $data['nome'] = $this->input->post('nome');
-            $data['telefone'] = $this->input->post('telefone');
+            $data['telefone'] = $telefone;
             $data['enderecoBlockIo'] = $enderecoT;
             $data['dataCadastro'] = $dataCadastro;
 
@@ -79,7 +85,7 @@ class Singup extends CI_Controller {
 
           }else{
 
-           $CadInvalido = $_SESSION['msncad'] = "<div class='alert alert-danger'> Erro ao Cadastrar!";
+           $CadInvalido = $_SESSION['msncad'] = "<div class='alert alert-danger'> Erro ao Cadastrar!". $err;
            redirect('singup');
 
        }

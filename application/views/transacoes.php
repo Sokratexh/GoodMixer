@@ -6,9 +6,9 @@
       <div class="card mx-auto mt-5" style="width: 44rem;">
         <div class="card-header">
           <div class="row">
-            <div class="col-md-4 text-left ml-4">Data</div>
-            <div class="col-md-3 text-center mr-4">Quantia</div>
-            <div class=" col-md-4 text-center ml-2">Confirmações</div>
+            <div class="col-4 ml-4 ">Data da transação</div>
+            <div class="col-3 ml-3">Quantia</div>
+            <div class=" col-4 ml-3 ">Confirmações</div>
           </div>
           <thead>
             <tr>
@@ -18,15 +18,15 @@
             <?php
             $i=0;
             $email = $_SESSION['loginpasso']['email'];
-            $query = $this->db->order_by("dataCompra", "DESC")->get_where('ultimocadcompra', array('email' => $email));
+            $query = $this->db->order_by("data", "DESC")->get_where('taxas', array('email' => $email));
             foreach ($query->result() as $value): 
               if ($i==5)break; 
               $i++;
               ?>
               <div class="row">
-                <div class="col-md-4 text-center mt-3 ml-3"><?php echo $value->dataCompra; ?></div>
-                <div class="col-md-3 text-center mt-3 ml-3" ><?php echo $value->valorbtc; ?></div>
-                <div class="col-md-4 text-center mt-3 ml-3"><a href="" onclick = "novoEndereco()">Sochain</a>
+                <div class="col-md-4  mt-3 ml-5"><?php echo $value->data; ?></div>
+                <div class="col-md-3  mt-3 " ><?php echo $value->valorbtc; ?></div>
+                <div class="col-md-4  mt-3 ml-1"><a href="" onclick = "novoEndereco()">Sochain</a>
                   <script>
                     function novoEndereco() {
                       window.open('https://chain.so/address/BTCTEST/<?php echo $value->endereco; ?>', '_balnk')

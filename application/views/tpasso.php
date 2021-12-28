@@ -2,9 +2,9 @@
     <div class="container">
         <div class="row">
             <div class="col-md-12">
-                <div class="lead">Comprar (Mzn-Btc)<hr></div>
+                <div class="lead"><strong>Comprar (Mzn-Btc)</strong><hr></div>
                 <div class="lead text-center mt-2 mb-2">
-                    <label>Detalhes da transação</label>
+                    <strong>Detalhes da transação</strong>
                 </div>    
                 <div class="card  card-columns mx-auto d-flex justify-content-center col-12" style="width: 33rem;">
                   <div class="card-body">
@@ -14,7 +14,7 @@
                     $valorbtc = $_SESSION['formularioVenda']['valor'];
                     $email = $_SESSION['loginpasso']['email'];
                     ?>
-                        <div class="detalhes text-left">
+                        <div class="detalhes text-left lead">
                         <p> <strong>Valor:</strong> <?php echo $valormzn.".00"; ?></p>
                         <p> <strong>Btc:</strong> <?php echo $valorbtc; ?></p>
                         <p> <strong>Taxa:</strong> <?php echo "0.20$+3%"; ?></p>

@@ -16,7 +16,7 @@
           </div>
           <div class="col-md-4 ml-3">
             <hr>
-            <button type="submit" id="btx" class="btn btn-info btn-block" onclick="dec()" onclick="blockB()">Efectuar pedido!</button>
+            <button type="submit" id="btx" class="btn btn-info btn-block" disabled  onclick="dec()" onclick="blockB()">Efectuar pedido!</button>
             <hr>
           </div>
         </div>  
@@ -42,7 +42,7 @@
     if (!teste1 && !teste1.value) {
       console.log(teste1);
     }else{
-      var inputVal = 90;
+      var inputVal = 120;
       var seconds = inputVal, $seconds = document.querySelector('#countdown');
       (function countdown() {
        $seconds.textContent = 'Aguarde: ' + seconds + ' Segundo' + (seconds == 1 ?  '' :  's')

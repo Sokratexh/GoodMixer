@@ -26,7 +26,7 @@
 <div class="form-row align-items-center justify-content-center">
     <div class="col-md-3">
         <label for="inlineFormInput">Nome</label>
-        <input type="text" class="form-control mb-2" id="nome" name="nome" pattern="^[a-zA-Z][a-zA-Z0-9-_\.]{1,20}$" placeholder="Jane Doe" required="" oninvalid="this.setCustomValidity('Verifique se digitou corretamente o nome')" oninput="setCustomValidity('')">
+        <input type="text" class="form-control mb-2" id="nome" name="nome" pattern="^[a-zA-Z][a-zA-Z0-9-_\.]{1,20}$" placeholder="Artur" required="" oninvalid="this.setCustomValidity('Verifique se digitou corretamente o nome')" oninput="setCustomValidity('')">
     </div>
     <div class="col-md-3">
         <label  for="inlineFormInputGroup">Telefone</label>

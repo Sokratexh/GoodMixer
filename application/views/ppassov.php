@@ -6,7 +6,7 @@
       <form method="post" action="<?php base_url();?>ppassov/gravarVar">
         <div class="row justify-content-center">
           <div class="col-md-6">
-            <div class="texto5 mt-5 mb-1 lead"><label><strong>Envie fundos para o endereço abaixo. VALOR MÍNIMO: 0.0005</strong></label></div>
+            <div class="texto5 mt-5 mb-1 lead"><label><strong>Envie fundos para o endereço abaixo. VALOR MÍNIMO: 0.0003</strong></label></div>
             <div class="input-group mb-3">
               <input type="text" class="form-control" value="<?php
               $email = $_SESSION['loginpasso']['email'];
@@ -27,6 +27,9 @@
           </div>
         </div>  
       </form>
+      <div class="lead col-12 mt-3  mx-auto justify-content-center">
+        <div class="lead ml-5">As transações de venda podem ser efectuadas a qualquer momento, mas o envio será efeito no período das 18h as 6h após uma revisão feita pela equipe.</div>
+      </div>
     </div>
   </div>
 </div>

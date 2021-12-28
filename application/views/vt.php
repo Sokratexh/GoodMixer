@@ -18,13 +18,13 @@
             <?php
             $i=0;
             $email = $_SESSION['loginpasso']['email'];
-            $query = $this->db->order_by("dataCompra", "DESC")->get_where('ultimocadcompra');
+            $query = $this->db->order_by("data", "DESC")->get_where('venda');
             foreach ($query->result() as $value): 
               if ($i==10)break; 
               $i++;
               ?>
               <div class="row">
-                <div class="col-md-4 text-center mt-3 ml-3"><?php echo $value->dataCompra; ?></div>
+                <div class="col-md-4 text-center mt-3 ml-3"><?php echo $value->data; ?></div>
                 <div class="col-md-3 text-center mt-3 ml-3" ><?php echo $value->valorbtc; ?></div>
                 <div class="col-md-4 text-center mt-3 ml-3"><a href="chain.so/<?php echo $value->endereco;?>">so.chain</a></div>
               </div>

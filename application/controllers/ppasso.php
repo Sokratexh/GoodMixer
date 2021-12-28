@@ -60,7 +60,7 @@ class Ppasso extends CI_Controller {
           CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
           CURLOPT_CUSTOMREQUEST => "GET",
           CURLOPT_HTTPHEADER => [
-            "x-api-key: 1539f184-7e96-4af6-990a-6904abcd18b2"
+            "x-api-key: 276342f0-363d-457a-97a2-a5d53ce61823"
         ],
     ]);
 

@@ -48,8 +48,8 @@ class Login extends CI_Controller {
         echo "<hr>";
 
         if ($email && password_verify($password, $row['password'])){
-            echo "Valid ID!";
-            echo "<hr>";
+            //echo "Valid ID!";
+            //echo "<hr>";
             $_SESSION['loginpasso'] = $_POST;
             $dados['nome'] = $row['nome'];
             $dados['id'] = $row['id'][0];

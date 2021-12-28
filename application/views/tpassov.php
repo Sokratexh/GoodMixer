@@ -3,8 +3,8 @@
     <div class="row">
       <div class="col-md-12">
         <div class="lead">Vender (Btc-Mzn)<hr></div>
-        <div class="text-center">
-          <label><h5>Detalhes da transação</h5></label>
+        <div class="text-center lead d-none d-lg-block mt-4 mb-2">
+          <strong>Detalhes da transação</strong>
         </div>
                <!-- <div class="text-center mt-5">
                     <strong>QR code  
@@ -22,11 +22,11 @@
                   $endereco = $value->enderecoBlockIo;
                   $nome = $value->nome;
                   ?>
-                  <div class="detalhes mt-4">
+                  <div class="detalhes lead mt-4">
                     <p> <strong>Nome:</strong> <?php echo ($nome); ?></p>
                     <p> <strong>Email:</strong> <?php echo ($email); ?></p>
                     <p> <strong>Conta Mpesa:</strong> <?php echo ($telefone); ?></p> 
-                    <p> <strong>Taxa:</strong> 0.0002</p>             
+                    <p> <strong>Taxa (Btc) :</strong> 0.0002</p>             
                   </div>
                 </div>
               </div>

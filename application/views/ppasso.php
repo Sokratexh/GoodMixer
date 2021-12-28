@@ -37,14 +37,14 @@
                 </div>
             </form>
             <div class="lead mt-3  mx-auto justify-content-center">
-        <?php 
-        error_reporting(0);
-        ini_set('display_errors', 0);
-        $EnderecoInvalido = $_SESSION['msnEnd'];
-        strval($EnderecoInvalido);
-        echo $EnderecoInvalido;
-        ?>
-      </div>
+                <?php 
+                error_reporting(0);
+                ini_set('display_errors', 0);
+                $EnderecoInvalido = $_SESSION['msnEnd'];
+                strval($EnderecoInvalido);
+                echo $EnderecoInvalido;
+                ?>
+            </div>
         </div>
     </div>
 </div>
@@ -86,19 +86,28 @@ $pricebtc = $jsonbtc["last"];
 
         /*------------------------Calculo da taxa da GoodMixer------------------------*/
 
-        valorMeticalResultante = (valormetical - (valormetical * 0.05 )) - 35;
+        valorMeticalResultante = (valormetical - (valormetical * 0.20)) - 35;
         taxa = valormetical - valorMeticalResultante;
         valorbtc1 = ((valorMeticalResultante / 65) / btcdolar).toFixed(8);
         //valorbtc1 = valorbtc1 - (valorbtc1 * 0.01).toFixed(8);
-        valorbtc1 = valorbtc1 - 0.0001;
+        if (valormetical >= 500 && valormetical <= 900) {
+            var taxaRede = 0.00006;
+            valorbtc1 = valorbtc1 - taxaRede;
 
-        /*------------------------Calculo da taxa de envio de Btc------------------------*/
+            valorbtc = valorbtc1.toFixed(8);
+            document.getElementById("valorbtc").value = valorbtc;
+        }else{
 
-        valorbtc = valorbtc1.toFixed(8);
+            valorbtc1 = valorbtc1 - 0.0001;
+
+            /*------------------------Calculo da taxa de envio de Btc------------------------*/
+
+            valorbtc = valorbtc1.toFixed(8);
 
 
-        /*------------------------Resultado final------------------------------------*/
-        document.getElementById("valorbtc").value = valorbtc;
+            /*------------------------Resultado final------------------------------------*/
+            document.getElementById("valorbtc").value = valorbtc;
+        }
     }
 
 </script>

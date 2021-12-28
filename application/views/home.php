@@ -121,7 +121,7 @@
                   <br>
                   <a class="grey" href="#!">GoodMixer</a>
                   <br>
-                  <a class="grey" href="#!">Reporte Erros</a>
+                  <a class="grey" href="">Reporte Erros</a>
                   <br>
                   <a class="" href="#!"></a>
                   <br>

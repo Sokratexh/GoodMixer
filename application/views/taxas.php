@@ -10,6 +10,11 @@
           A GoodMixer não é responsável se o usuário fizer transações Btc-Mzn ou Mzn-Btc para um endereço incorreto. Se uma transação for feita para um endereço incorreto, não há nada que a GoodMixer possa fazer para recuperar os tokens.
         </div>
       </div>
+      <div class="lead d-none d-lg-block mt-4 mb-5"><strong>Venda (Btc-Mzn)</strong>
+        <div class="mt-2">
+          As transações de venda podem ser efectuadas a qualquer momento, mas o envio será efeito no período das 18h as 6h após uma revisão feita pela equipe.
+        </div>
+      </div>
     </div>
   </div>
 </div>
