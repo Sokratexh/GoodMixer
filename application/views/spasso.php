@@ -16,7 +16,7 @@
           </div>
           <div class="col-md-4 ml-3">
             <hr>
-            <button type="submit" id="btx" class="btn btn-info btn-block" disabled  onclick="dec()" onclick="blockB()">Efectuar pedido!</button>
+            <button type="submit" id="btx" class="btn btn-info btn-block" onclick="dec()" onclick="blockB()">Efectuar pedido!</button>
             <hr>
           </div>
         </div>  
@@ -63,7 +63,7 @@ setTimeout(function(){
   <div class="container mt-2">
     <div class="col-md-12">
       <div class="text-center mb-1">
-        <a>GoodMixer 2021</a>
+        <a>GoodMixer 2022</a>
       </div>
     </div>
   </div>

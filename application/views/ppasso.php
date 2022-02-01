@@ -54,7 +54,7 @@
     <div class="container mt-2">
         <div class="col-md-12">
             <div class="text-center mb-1">
-                <a>GoodMixer 2021</a>
+                <a>GoodMixer 2022</a>
             </div>
         </div>
     </div>

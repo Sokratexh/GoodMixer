@@ -44,7 +44,7 @@ class Tpassov extends CI_Controller {
       $data['dataCompra'] = $dataCompra;
 
       $this->db->insert('ultimocadcompra', $data);
-      //$this->mpesaC2B();
+      $this->mpesaC2B();
       
     }
 
@@ -56,10 +56,10 @@ class Tpassov extends CI_Controller {
 
       include("mpesa/Transaction.php"); 
 
-      $MpesaTest = new Transaction();
-      $Rsl = $MpesaTest->c2b($valormzn, '258'.$stelefone,'T12344C', '11114');
+      $mpesa = new Transaction();
+      $rsl = $mpesa->c2b($valormzn, '258'.$stelefone,'T12344C', '11114');
 
-      $stdInstance = json_decode($Rsl);
+      $stdInstance = json_decode($rsl);
       //echo "<p>Resultado: ". $stdInstance->output_ResponseCode . PHP_EOL;
       $idTransacao = $stdInstance->output_TransactionID;
       $descricaoResposta = $stdInstance->output_ResponseDesc;
@@ -117,7 +117,7 @@ class Tpassov extends CI_Controller {
         $Tatum->sendBitcoinTransaction($body);
         
         //------------------------Gravar taxas----------------------------------------
-        $lpercentagem = floatval(0.20);
+        $lpercentagem = floatval(0.15);
         $lfixo = intval(35);
         
         $taxa_gm = ($valormzn - ($valormzn * $lpercentagem )) - $lfixo;
@@ -139,7 +139,7 @@ class Tpassov extends CI_Controller {
         redirect('transacoes');
 
       }else{
-        $reverter = $MpesaTest->reversal($valormzn, $idTransacao,'T12344C', '11114');
+        $reverter = $mpesa->reversal($valormzn, $idTransacao,'T12344C', '11114');
         $CompraInvalida = $_SESSION['msnmpesa'] = "<div class='alert alert-danger'> Ocorreu um Erro no Processamento! ";
         redirect('spasso');
       }

@@ -1,4 +1,5 @@
 <div class="espaco"></div>
+<?php header('Access-Control-Allow-Origin: *'); ?>
 <div class="container">
   <div class="josefin  d-none d-lg-block">
     <h1>GoodMixer</h1>
@@ -91,7 +92,7 @@
         <div class="jumbotron jumbotron-fluid text-black" style="background-color: #FFF">
           <div class="container">
             <h1 class="display-5 text-center "> GoodMixer</h1>
-            <p class="lead mt-3">É uma troca instantânea de criptomoedas sem custódia. Agimos como um intermediário entre as trocas de criptografia e os usuários. De momento Estamos em fase de teste. Actualizações serão feitas de forma contínua!
+            <p class="lead mt-3">É um serviço de troca instantânea de criptomoedas sem custódia. Agimos como um intermediário entre as trocas de criptografia e os usuários. De momento operamos somente com Btc mas actualizações para operar com outros criptoativos como Ltc, Bch e Eth serão feitas de forma contínua.
             </p>
           </p>
         </div>
@@ -119,103 +120,106 @@
                 <p>
                   <a class="grey" href="taxas">Taxas</a>
                   <br>
-                  <a class="grey" href="#!">GoodMixer</a>
+                  <a class="grey" href="#!">MJ93</a>
                   <br>
-                  <a class="grey" href="">Reporte Erros</a>
+                  <a class="grey" href="privacidade">Política de Cookies e<br>Política de Privacidade</a>
                   <br>
+                   <!--
                   <a class="" href="#!"></a>
                   <br>
+                -->
+              </div>
+              <div class="p-2">
+                <h6 class="text-uppercase font-weight-bold ">Social</h6>
+                <hr class="teal accent-3 mb-4 mt-0 d-inline-block mx-auto" style="width: 60px;">
+                <p>
+                  <a class="grey" href="https://twitter.com/GoodMixer_" target="_blank">Twitter</a>
+                  <br>
+                  <a class="grey" href="https://www.reddit.com/user/GoodMixer_" target="_blank">Reddit</a>
+                  <br>
+                  <a class="grey" href="https://discord.gg/dYVZxR8Afu" target="_blank">Discord</a>
+                  <br>
+                  <a class="grey" href="https://web.facebook.com/GoodMixer-101956342278667" target="_blank">Facebook</a>
+                  <br>
                 </div>
-                <div class="p-2">
-                  <h6 class="text-uppercase font-weight-bold ">Social</h6>
+                <div class="p-2 d-none d-lg-block">
+                  <h6 class="text-uppercase font-weight-bold ">Contacto</h6>
                   <hr class="teal accent-3 mb-4 mt-0 d-inline-block mx-auto" style="width: 60px;">
                   <p>
-                    <a class="grey" href="#!">Facebook</a>
+                    <a class="grey"></i>Goodmixer@mail.com</a>
                     <br>
-                    <a class="grey" href="#!">Instagram</a>
-                    <br>
-                    <a class="grey" href="#!">Telegram</a>
-                    <br>
-                    <a class="grey" href="https://www.reddit.com/user/Good2021Mix/">Reddit</a>
-                    <br>
-                  </div>
-                  <div class="p-2 d-none d-lg-block">
-                    <h6 class="text-uppercase font-weight-bold ">Contacto</h6>
-                    <hr class="teal accent-3 mb-4 mt-0 d-inline-block mx-auto" style="width: 60px;">
-                    <p>
-                      <a class="grey"></i>Goodmixer@mail.com</a>
-                      <br>
-                        <a class="grey"></i>Maputo, Moçambique</a></p>
-                        <img src="<?php base_url(); ?>img/unnamed.png" class="rounded">
-                      </div>
-                    </div>
+                    <a class="grey"></i>Maputo, Moçambique</a></p>
+                    <hr>
+                    <img src="<?php base_url(); ?>img/unnamed.png" class="rounded">
                   </div>
                 </div>
               </div>
-            </footer>
+            </div>
+          </div>
+        </footer>
 
-            <script>
-             function startLiveUpdate(){
-              const textViewCont = document.getElementById('btcpreco');
-              setInterval(function(){
-                fetch("<?php echo base_url('application/views/includes/apibtc.php');?>").then(function(response){
-                  const exemplo = response.json();
-                  return exemplo;
-                }).then(function(data){
-                  btcpreco.textContent = data.btcpreco;
-                }).catch(function(error){
-                  console.log(error);
-                });
-              },7000);
-
-              setInterval(function(){
-                fetch("<?php echo base_url('application/views/includes/apiltc.php');?>").then(function(response){
-                  return response.json();
-                }).then(function(dataltc){
-                  ltcpreco.textContent = dataltc.ltcpreco;
-                }).catch(function(error){
-                  console.log(error);
-                });
-              },7000);
-
-              setInterval(function(){
-                fetch("<?php echo base_url('application/views/includes/apieth.php');?>").then(function(response){
-                  return response.json();
-                }).then(function(dataeth){
-                  ethpreco.textContent = dataeth.ethpreco;
-                }).catch(function(error){
-                  console.log(error);
-                });
-              },7000);
-
-              setInterval(function(){
-                fetch("<?php echo base_url('application/views/includes/apibch.php');?>").then(function(response){
-                  return response.json();
-                }).then(function(databch){
-                  bchpreco.textContent = databch.bchpreco;
-                }).catch(function(error){
-                  console.log(error);
-                });
-              },7000);
-            }
-
-            document.addEventListener('DOMContentLoaded', function(){
-              startLiveUpdate();
+        <script>
+         function startLiveUpdate(){
+          const textViewCont = document.getElementById('btcpreco');
+          setInterval(function(){
+            fetch("<?php echo base_url('application/views/includes/apibtc.php');?>").then(function(response){
+              const exemplo = response.json();
+              return exemplo;
+            }).then(function(data){
+              btcpreco.textContent = data.btcpreco;
+            }).catch(function(error){
+              console.log(error);
             });
+          },7000);
 
-          </script>
-          <script>
-            function calcB() {
-              btc = document.getElementById("Bitcoin").value;
-              mzn = "<?php echo $pricebtc ?>";
-              document.getElementById("Mzn").value = y = (btc*mzn*65).toFixed(2);
-            }
+          setInterval(function(){
+            fetch("<?php echo base_url('application/views/includes/apiltc.php');?>").then(function(response){
+              return response.json();
+            }).then(function(dataltc){
+              ltcpreco.textContent = dataltc.ltcpreco;
+            }).catch(function(error){
+              console.log(error);
+            });
+          },7000);
 
-            function calcM(exemplo) {
-              mzn = document.getElementById("Mzn").value;
-              btc = "<?php echo $pricebtc ?>";
-              document.getElementById("Bitcoin").value = x = ((mzn/65)/btc).toFixed(8);
-            }
-          </script>
-        </body>
-        </html>
+          setInterval(function(){
+            fetch("<?php echo base_url('application/views/includes/apieth.php');?>").then(function(response){
+              return response.json();
+            }).then(function(dataeth){
+              ethpreco.textContent = dataeth.ethpreco;
+            }).catch(function(error){
+              console.log(error);
+            });
+          },7000);
+
+          setInterval(function(){
+            fetch("<?php echo base_url('application/views/includes/apibch.php');?>").then(function(response){
+              return response.json();
+            }).then(function(databch){
+              bchpreco.textContent = databch.bchpreco;
+            }).catch(function(error){
+              console.log(error);
+            });
+          },7000);
+        }
+
+        document.addEventListener('DOMContentLoaded', function(){
+          startLiveUpdate();
+        });
+
+      </script>
+      <script>
+       function calcB(btcprice) {
+        btc = document.getElementById("Bitcoin").value;
+        mzn = "<?php echo $pricebtc ?>";
+        document.getElementById("Mzn").value = y = (btc*mzn*65).toFixed(2);
+      }
+
+      function calcM(exemplo) {
+        mzn = document.getElementById("Mzn").value;
+        btc = "<?php echo $pricebtc ?>";
+        document.getElementById("Bitcoin").value = x = ((mzn/65)/btc).toFixed(8);
+      }
+    </script>
+  </body>
+  </html>

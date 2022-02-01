@@ -29,7 +29,7 @@ class Taxas extends CI_Controller {
        // $this->verificar_sessao(); 
         $this->load->view('includes/header');
         $this->load->view('includes/navBarlogout');
-        $this->load->view('Taxas');
+        $this->load->view('taxas');
         $this->xtaxas();
     }
 
